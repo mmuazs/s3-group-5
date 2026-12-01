@@ -1,0 +1,75 @@
+[
+  {
+    "id": "2410813-los-pollos-hermanos",
+    "name": "Los Pollos Hermanos",
+    "location": "Albuquerque, New Mexico",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "los-1",
+        "name": "Enchilada Rancheros",
+        "description": "Huevos Rancheros with two enchiladas",
+        "price": 7.5,
+        "category": "Platters",
+        "available": true
+      },
+      {
+        "id": "los-2",
+        "name": "Pollos Classic Breakfast",
+        "description": "Our basic Pollos burrito (Pollos bonus size - add .50 cents), with choice of coffee or orange juice",
+        "price": 6,
+        "category": "Breakfast",
+        "available": true
+      },
+      {
+        "id": "los-3",
+        "name": "Iced Tea",
+        "description": "Freshly brewed iced tea. Great to order before asking any questions. make it four",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "los-4",
+        "name": "Taco Rancheros",
+        "description": "Huevos Rancheros with seasoned ground beef on corn tortillas",
+        "price": 5.99,
+        "category": "Platters",
+        "available": true
+      },
+      {
+        "id": "los-5",
+        "name": "Pollos Breakfast Sandwich",
+        "description": "Two eggs, boneless grilled chicken, green chile and salsa served on our classic bun",
+        "price": 4.59,
+        "category": "Breakfast",
+        "available": true
+      },
+      {
+        "id": "los-6",
+        "name": "Pollos Breakfast Tacos",
+        "description": "Shredded spiced chicken with eggs, potatoes, green chile and salsa (add cheese - .50 cents more)",
+        "price": 4.99,
+        "category": "Breakfast",
+        "available": true
+      },
+      {
+        "id": "los-7",
+        "name": "Bottled Water",
+        "description": "Medium sized plain bottled water",
+        "price": 1.09,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "los-8",
+        "name": "Orange Juice",
+        "description": "Freshly squeezed orange juice",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
+  }
+]
