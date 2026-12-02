@@ -160,5 +160,22 @@
         "available": true
       }
     ]
+  },
+    {
+    "id": "2415349-krusty-krab",
+    "name": "Krusty Krab",
+    "location": "Mahallah Ali, Ground Floor",
+    "openHours": "10:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2415349-1", "name": "Krabby Patty", "description": "Burger with a secret formula", "price": 6, "category": "Burgers", "available": true },
+      { "id": "2415349-2", "name": "Kelp Shake", "description": "A refreshing drink made with kelp", "price": 2.5, "category": "Drinks", "available": true },
+      { "id": "2415349-3", "name": "Kelp Salad", "description": "A refreshing salad made with kelp", "price": 4, "category": "Sides", "available": false },
+      { "id": "2415349-4", "name": "Coral Bits", "description": "Deep-fried coral bits", "price": 3, "category": "Sides", "available": true },
+      { "id": "2415349-5", "name": "Seafoam Soda", "description": "A fizzy soda made with seafoam", "price": 2, "category": "Drinks", "available": true },
+      { "id": "2415349-6", "name": "Salty Sea Dog", "description": "A dog-shaped snack with a salty taste", "price": 5, "category": "Sides", "available": false },
+      { "id": "2415349-7", "name": "Kelp Rings", "description": "Crispy rings made with kelp", "price": 4, "category": "Sides", "available": true },
+      { "id": "2415349-8", "name": "Jellyfish Jelly Sandwich", "description": "A sandwich made with jellyfish jelly", "price": 4, "category": "Sandwiches", "available": true }
+    ]
   }
 ]
