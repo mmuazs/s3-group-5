@@ -71,5 +71,94 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2414517-rahmat-restaurant",
+    "name": "Rahmat Restaurant",
+    "location": "Mahallah Nusaibah, Ground Floor",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2414517-1",
+        "name": "Nasi Lemak Ayam Kampung",
+        "description": "Fried chicken with rich coconut rice and served with soup",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414517-2",
+        "name": "Mee Hailam",
+        "description": "Yellow noodles served with thick gravy",
+        "price": 6.0,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2414517-3",
+        "name": "Sirap Bandung Soda",
+        "description": "Rose syrup with milk and soda",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": false
+      },
+      {
+        "id": "2414517-4",
+        "name": "Lai Chi Kang",
+        "description": "Refreshing traditional Chinese dessert drink",
+        "price": 4.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2414517-5",
+        "name": "Nasi Goreng Kampung",
+        "description": "Fried rice with anchovies, vegetables and egg",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414517-6",
+        "name": "Chicken Chop",
+        "description": "Grilled chicken served with fries and black pepper sauce",
+        "price": 12.0,
+        "category": "Western",
+        "available": true
+      },
+      {
+        "id": "2414517-7",
+        "name": "Spaghetti Carbonara",
+        "description": "Creamy spaghetti with chicken slices",
+        "price": 10.0,
+        "category": "Western",
+        "available": true
+      },
+      {
+        "id": "2414517-8",
+        "name": "Teh Ais",
+        "description": "Malaysian iced milk tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2414517-9",
+        "name": "Roti Canai",
+        "description": "Crispy flatbread served with dhal curry",
+        "price": 1.8,
+        "category": "Breakfast",
+        "available": true
+      },
+      {
+        "id": "2414517-10",
+        "name": "Maggi Goreng",
+        "description": "Stir-fried instant noodles with vegetables and egg",
+        "price": 5.5,
+        "category": "Noodles",
+        "available": true
+      }
+    ]
   }
 ]

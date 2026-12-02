@@ -1,40 +1,50 @@
 # s3-group-5 · Section 3 · Group 5
+
 CampusEats for IIUM: one app, every member's shop.
 Live: https://s3-group-5.web.app
 
 ## Members
+
 | Matric  | Role       | Shop                | Feature    | Branch             | Folder                  |
-|---------|------------|---------------------|------------|--------------------|-------------------------|
+| ------- | ---------- | ------------------- | ---------- | ------------------ | ----------------------- |
 | 2410813 | Setup lead | Los Pollos Hermanos | Favourites | feature-favourites | src/features/favourites |
+| 2414517 | Member     | Rahmat Restaurant   | Reviews    | feature-reviews    | src/features/reviews    |
 
 <!-- Each member adds their own row on their shop-<matric> branch. -->
 
 ## Features
-| Feature    | Problem it solves (who it helps)                          | Screen / route | Firestore data        | Offline strategy |
-|------------|-----------------------------------------------------------|----------------|-----------------------|------------------|
-| Favourites | Students re-find and reorder the dishes they buy often    | /favourites    | users/{uid}/favourites | (Week 12)        |
+
+| Feature    | Problem it solves (who it helps)                                                | Screen / route | Firestore data         | Offline strategy |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------- | ---------------- |
+| Favourites | Students re-find and reorder the dishes they buy often                          | /favourites    | users/{uid}/favourites | (Week 12)        |
+| Reviews    | Students don't know which shops have good food or service before spending money | /vendor/:id    | reviews                | Network-First    |
 
 ## Run it
+
 1. git clone https://github.com/mmuazs/s3-group-5.git && cd s3-group-5
 2. npm install
-3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
+3. Create .env.local with the VITE*FIREBASE\_* 'keys' (from the group chat, never on GitHub)
 4. npm run dev
 
 ## Test accounts (for the demo; passwords shared privately)
+
 | Role    | Email                   |
-|---------|-------------------------|
+| ------- | ----------------------- |
 | Admin   | admin@test.com          |
 | Vendor  | vendor-2410813@test.com |
 | Student | student@test.com        |
 
 ## Tech
+
 React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)
 
 ## Releases
+
 - v1.0 (13 Dec): every shop + every feature (screen, data, rule)
 - v1.1 (27 Dec): installable, every feature works offline
 
 ## AI use
+
 See AI_USAGE.md (each member logs their own entries under their matric).
 
 <!-- Rules: every member's matric must be in the Members table (the status check reads it).
