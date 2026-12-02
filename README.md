@@ -8,7 +8,6 @@ Live: https://s3-group-5.web.app
 | Matric  | Role       | Shop                | Feature    | Branch             | Folder                  |
 | ------- | ---------- | ------------------- | ---------- | ------------------ | ----------------------- |
 | 2410813 | Setup lead | Los Pollos Hermanos | Favourites | feature-favourites | src/features/favourites |
-
 | 2414517 | Member | Rahmat Restaurant | Reviews | feature-reviews | src/features/reviews |
 
 <!-- Each member adds their own row on their shop-<matric> branch. -->
