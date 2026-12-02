@@ -18,8 +18,7 @@ Live: https://s3-group-5.web.app
 | Feature    | Problem it solves (who it helps)                       | Screen / route | Firestore data         | Offline strategy |
 | ---------- | ------------------------------------------------------ | -------------- | ---------------------- | ---------------- |
 | Favourites | Students re-find and reorder the dishes they buy often | /favourites    | users/{uid}/favourites | (Week 12)        |
-
-| Ratings and Reviews | Students don't know which shops have good food or service before spending money | /vendor/:id | reviews | Cache-First |
+| Reviews    | Students don't know which shops have good food or service before spending money | /vendor/:id | reviews | Network-First |
 
 ## Run it
 
