@@ -8,24 +8,22 @@ Live: https://s3-group-5.web.app
 | Matric  | Role       | Shop                | Feature    | Branch             | Folder                  |
 | ------- | ---------- | ------------------- | ---------- | ------------------ | ----------------------- |
 | 2410813 | Setup lead | Los Pollos Hermanos | Favourites | feature-favourites | src/features/favourites |
-
-| 2414517 | Member | Rahmat Restaurant | Reviews | feature-reviews | src/features/reviews |
+| 2414517 | Member     | Rahmat Restaurant   | Reviews    | feature-reviews    | src/features/reviews    |
 
 <!-- Each member adds their own row on their shop-<matric> branch. -->
 
 ## Features
 
-| Feature    | Problem it solves (who it helps)                       | Screen / route | Firestore data         | Offline strategy |
-| ---------- | ------------------------------------------------------ | -------------- | ---------------------- | ---------------- |
-| Favourites | Students re-find and reorder the dishes they buy often | /favourites    | users/{uid}/favourites | (Week 12)        |
-
-| Ratings and Reviews | Students don't know which shops have good food or service before spending money | /vendor/:id | reviews | Cache-First |
+| Feature    | Problem it solves (who it helps)                                                | Screen / route | Firestore data         | Offline strategy |
+| ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------- | ---------------- |
+| Favourites | Students re-find and reorder the dishes they buy often                          | /favourites    | users/{uid}/favourites | (Week 12)        |
+| Reviews    | Students don't know which shops have good food or service before spending money | /vendor/:id    | reviews                | Network-First    |
 
 ## Run it
 
 1. git clone https://github.com/mmuazs/s3-group-5.git && cd s3-group-5
 2. npm install
-3. Create .env.local with the VITE*FIREBASE*\* keys (from the group chat, never on GitHub)
+3. Create .env.local with the VITE*FIREBASE\_* 'keys' (from the group chat, never on GitHub)
 4. npm run dev
 
 ## Test accounts (for the demo; passwords shared privately)
