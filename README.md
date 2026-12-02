@@ -10,6 +10,7 @@ Live: https://s3-group-5.web.app
 | 2410813 | Setup lead | Los Pollos Hermanos | Favourites | feature-favourites | src/features/favourites |
 | 2414517 | Member     | Rahmat Restaurant   | Reviews    | feature-reviews    | src/features/reviews    |
 | 2410463 | Member     | Ideal Bistro   | Estimated queue time    | feature-queue_time    | src/features/queue_time    |
+| 2415349 | Member     | Krusty Krab         | Allergen & halal info | feature-allergens | src/features/allergens |
 
 <!-- Each member adds their own row on their shop-<matric> branch. -->
 
@@ -19,6 +20,7 @@ Live: https://s3-group-5.web.app
 | ---------- | ------------------------------------------------------------------------------- | -------------- | ---------------------- | ---------------- |
 | Favourites | Students re-find and reorder the dishes they buy often                          | /favourites    | users/{uid}/favourites | (Week 12)        |
 | Reviews    | Students don't know which shops have good food or service before spending money | /vendor/:id    | reviews                | Network-First    |
+| Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id, /dashboard | allergens, halal on vendors/{id}/menu/{itemId} | (Week 12) |
 
 ## Run it
 

@@ -161,7 +161,7 @@
       }
     ]
   },
-{
+  {
     "id": "2410463-ideal-bistro",
     "name": "Ideal Bistro",
     "location": "Cafe Zubair, Mahallah Zubair",
@@ -176,6 +176,23 @@
       { "id": "2410463-m6", "name": "Mushroom Soup with Garlic Bread", "description": "Warm and creamy mushroom soup served with toasted garlic bread", "price": 5.0, "category": "Sides", "available": true, "popular": false },
       { "id": "2410463-m7", "name": "Iced Lemon Tea", "description": "Refreshing black tea infused with fresh lemon slice", "price": 3.5, "category": "Drinks", "available": true, "popular": true },
       { "id": "2410463-m8", "name": "Root Beer Float", "description": "Classic root beer topped with a scoop of vanilla ice cream", "price": 4.5, "category": "Drinks", "available": true, "popular": false }
+    ]
+  },
+  {
+    "id": "2415349-krusty-krab",
+    "name": "Krusty Krab",
+    "location": "Mahallah Ali, Ground Floor",
+    "openHours": "10:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2415349-1", "name": "Krabby Patty", "description": "Burger with a secret formula", "price": 6, "category": "Burgers", "available": true },
+      { "id": "2415349-2", "name": "Kelp Shake", "description": "A refreshing drink made with kelp", "price": 2.5, "category": "Drinks", "available": true },
+      { "id": "2415349-3", "name": "Kelp Salad", "description": "A refreshing salad made with kelp", "price": 4, "category": "Sides", "available": false },
+      { "id": "2415349-4", "name": "Coral Bits", "description": "Deep-fried coral bits", "price": 3, "category": "Sides", "available": true },
+      { "id": "2415349-5", "name": "Seafoam Soda", "description": "A fizzy soda made with seafoam", "price": 2, "category": "Drinks", "available": true },
+      { "id": "2415349-6", "name": "Salty Sea Dog", "description": "A dog-shaped snack with a salty taste", "price": 5, "category": "Sides", "available": false },
+      { "id": "2415349-7", "name": "Kelp Rings", "description": "Crispy rings made with kelp", "price": 4, "category": "Sides", "available": true },
+      { "id": "2415349-8", "name": "Jellyfish Jelly Sandwich", "description": "A sandwich made with jellyfish jelly", "price": 4, "category": "Sandwiches", "available": true }
     ]
   }
 ]
