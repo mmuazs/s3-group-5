@@ -24,7 +24,7 @@ Live: https://s3-group-5.web.app
 
 1. git clone https://github.com/mmuazs/s3-group-5.git && cd s3-group-5
 2. npm install
-3. Create .env.local with the VITE*FIREBASE*\* keys (from the group chat, never on GitHub)
+3. Create .env.local with the `VITE_FIREBASE_*` keys (from the group chat, never on GitHub)
 4. npm run dev
 
 ## Test accounts (for the demo; passwords shared privately)
