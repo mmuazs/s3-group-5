@@ -316,7 +316,7 @@
     ]
   },
   {
-    "id": "2418579-Mene-Cafe",
+    "id": "2418579-mene-cafe",
     "name": "Mene Cafe",
     "location": "Taman Melawati",
     "openHours": "2:00 pm - 12:00 am",
@@ -342,7 +342,7 @@
         "id": "2418579-3",
         "name": "Ice Cream Waffle",
         "description": "Crispy waffle served with a scoop of chosen ice cream and chocolate sauce",
-        "price": 8.0,
+        "price": 7.0,
         "category": "Desserts",
         "available": true
       },
