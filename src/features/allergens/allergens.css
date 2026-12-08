@@ -1,0 +1,9 @@
+/* Feature: Allergen & halal info · owner 2415349 */
+.allergen-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.halal-badge, .allergen-tag { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+.halal-certified { background: #dff3e4; color: #1b6b35; }
+.halal-muslim-owned { background: #e3eefc; color: #1d4f91; }
+.halal-not-halal { background: #fde2e1; color: #a3231b; }
+.halal-unknown { background: #eceff3; color: #555; }
+.allergen-tag { background: #fff4d6; color: #8a5a00; }
+.allergen-tag.none { background: #eceff3; color: #555; font-weight: 400; }
