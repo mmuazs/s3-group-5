@@ -42,3 +42,13 @@
 .is-open .af-arrow { transform: rotate(180deg); }
 .af-body { padding: 0.2rem 1.25rem 1rem; border-top: 1px solid #eef0f3; padding-top: 0.9rem; }
 .allergen-filter .af-empty { margin: 0 1.25rem 1rem; }
+
+/* ── Vendor editor (dashboard) ── */
+.allergen-editor { margin-top: 1rem; padding: 1rem 1.25rem; }
+.allergen-editor h3 { margin: 0 0 0.3rem; }
+.ae-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.ae-row { padding: 0.85rem 0; border-top: 1px solid #eef0f3; }
+.ae-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.ae-top select { padding: 0.35rem 0.5rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; font-size: 0.88rem; }
+.ae-actions { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; }
+.ae-actions .btn:disabled { opacity: 0.45; cursor: default; }
