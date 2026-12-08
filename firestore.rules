@@ -72,5 +72,17 @@ service cloud.firestore {
 
     // ── Feature rules go below, one block per member, by pull request ──
     // Start each block with:  // ── Feature: <name> · owner <matric> ──
+        // ── Feature: Allergen & halal info · owner 2415349 ──
+    
+    // The vendor who owns THIS shop may update only allergens + halal, with valid values.
+    // Everyone can already read menus (menu rule above), so students see the badges.
+    match /vendors/{shopId}/menu/{itemId} {
+      allow update: if signedIn()
+        && request.auth.uid == shopOwner(shopId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['allergens', 'halal'])
+        && request.resource.data.allergens is list
+        && request.resource.data.allergens.size() <= 8
+        && request.resource.data.halal in ['certified', 'muslim-owned', 'not-halal', 'unknown'];
+    }
   }
 }
