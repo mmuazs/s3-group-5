@@ -7,3 +7,38 @@
 .halal-unknown { background: #eceff3; color: #555; }
 .allergen-tag { background: #fff4d6; color: #8a5a00; }
 .allergen-tag.none { background: #eceff3; color: #555; font-weight: 400; }
+
+/* ── Student filter (chips) ── */
+.allergen-filter { margin: 1rem 0 1.25rem; padding: 1rem 1.25rem; }
+.allergen-filter { margin: 1rem 0 1.25rem; padding: 0; overflow: hidden; }
+.af-count { font-size: 0.8rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #eceff3; color: #555; }
+.af-count.on { background: #fff4d6; color: #8a5a00; font-weight: 600; }
+.af-label { margin: 0.9rem 0 0.4rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280; }
+.af-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.chip { position: relative; display: inline-flex; align-items: center; padding: 0.35rem 0.85rem;
+  border: 1px solid #d5dae1; border-radius: 999px; background: #fff; font-size: 0.88rem;
+  cursor: pointer; user-select: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.chip:hover { border-color: #9aa4b2; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }  /* hidden, still keyboard-usable */
+.chip:focus-within { outline: 2px solid #1d4f91; outline-offset: 2px; }
+
+.chip-allergen.on { background: #fde2e1; border-color: #f2a9a4; color: #a3231b; font-weight: 600; }
+.chip-halal { font-weight: 600; }
+.chip-halal.on { background: #1b6b35; border-color: #1b6b35; color: #fff; }
+
+.af-clear { margin-top: 0.85rem; background: none; border: 0; padding: 0; color: #1d4f91;
+  font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+.af-empty { margin: 0.75rem 0 0; padding: 0.6rem 0.8rem; border-radius: 8px; background: #fff4d6; color: #8a5a00; font-size: 0.9rem; }
+
+/* ── Collapsible header ── */
+.af-toggle { display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.8rem 1.25rem;
+  background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.af-toggle:hover { background: #f7f8fa; }
+.af-title { font-weight: 700; }
+.af-summary { flex: 1; font-size: 0.82rem; color: #8a5a00; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.af-toggle .af-count { margin-left: auto; }
+.af-arrow { transition: transform 0.2s; color: #6b7280; }
+.is-open .af-arrow { transform: rotate(180deg); }
+.af-body { padding: 0.2rem 1.25rem 1rem; border-top: 1px solid #eef0f3; padding-top: 0.9rem; }
+.allergen-filter .af-empty { margin: 0 1.25rem 1rem; }
