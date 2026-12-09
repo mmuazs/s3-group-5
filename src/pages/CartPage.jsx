@@ -1,30 +1,33 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import { useAuth } from '../hooks/useAuth.js'
-import { useCart } from '../hooks/useCart.js'
-import { placeOrders } from '../services/orders.js'
-import CartItem from '../components/CartItem.jsx'
-import CheckoutForm from '../components/CheckoutForm.jsx'
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth.js";
+import { useCart } from "../hooks/useCart.js";
+import { placeOrders } from "../services/orders.js";
+import { calculatePromoDiscount } from "../features/promotions/promotions.js";
+import CartItem from "../components/CartItem.jsx";
+import CheckoutForm from "../components/CheckoutForm.jsx";
 
 function CartPage() {
-  const { cart, total, changeQty, removeFromCart, clearCart } = useCart()
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const [error, setError] = useState('')
+  const { cart, total, changeQty, removeFromCart, clearCart } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState(null);
+
+  const validCart = cart.filter((line) => line && line.item);
+  const discount = calculatePromoDiscount(validCart, appliedPromo);
+  const finalTotal = Math.max(0, total - discount);
 
   async function handlePlaceOrder(details) {
-    setError('')
+    setError("");
     try {
-      await placeOrders(user, cart, details)
-      clearCart()
-      navigate('/orders')
+      await placeOrders(user, validCart, details);
+      clearCart();
+      navigate("/orders");
     } catch (err) {
-      setError(`Could not place the order: ${err.message}`)
+      setError(`Could not place the order: ${err.message}`);
     }
   }
-
-  // Safety check: Filter out corrupted old local storage data
-  const validCart = cart.filter((line) => line && line.item)
 
   if (validCart.length === 0) {
     return (
@@ -32,13 +35,17 @@ function CartPage() {
         <h2 className="section-title">Your cart</h2>
         <p className="muted">Your cart is empty.</p>
       </section>
-    )
+    );
   }
 
   return (
     <section>
       <h2 className="section-title">Your cart</h2>
-      {error && <p className="field-error" role="alert">{error}</p>}
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
       <div className="cart-layout">
         <div className="cart-items">
           {validCart.map((line) => (
@@ -50,18 +57,29 @@ function CartPage() {
             />
           ))}
           <div className="cart-total">
-            <h3>Total: RM {total.toFixed(2)}</h3>
+            {discount > 0 && (
+              <>
+                <p className="muted">Subtotal: RM {total.toFixed(2)}</p>
+                <p className="promo-pill">
+                  Voucher ({appliedPromo.code}): −RM {discount.toFixed(2)}
+                </p>
+              </>
+            )}
+            <h3>Total: RM {finalTotal.toFixed(2)}</h3>
           </div>
         </div>
         <div className="checkout-sidebar">
           <CheckoutForm
-            defaultName={user?.displayName ?? ''}
+            defaultName={user?.displayName ?? ""}
+            cart={validCart}
+            appliedPromo={appliedPromo}
+            onApplyPromo={setAppliedPromo}
             onPlaceOrder={handlePlaceOrder}
           />
         </div>
       </div>
     </section>
-  )
+  );
 }
 
-export default CartPage
+export default CartPage;

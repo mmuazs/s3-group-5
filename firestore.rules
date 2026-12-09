@@ -72,6 +72,7 @@ service cloud.firestore {
 
     // ── Feature rules go below, one block per member, by pull request ──
     // Start each block with:  // ── Feature: <name> · owner <matric> ──
+       
        // ── Feature: Allergen & halal info · owner 2415349 ──
     // Owner-only update of allergens + halal with valid values. Note: the base menu rule
     // above already lets the owner write any field, so this block documents my feature's
@@ -85,4 +86,27 @@ service cloud.firestore {
         && request.resource.data.halal in ['certified', 'muslim-owned', 'not-halal', 'unknown'];
     }
   }
+      // ── Feature: Promotions  · owner 2418579 ──
+    match /promos/{promoId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && shopOwner(request.resource.data.shopId) == request.auth.uid
+        && request.resource.data.value > 0
+        && request.resource.data.discountType in ['fixed', 'percent']
+        && request.resource.data.scope in ['all', 'items'];
+      allow update, delete: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /vendors/{shopId}/menu/{itemId} {
+      allow update: if signedIn()
+        && request.auth.uid == shopOwner(shopId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['promoPrice'])
+        && (request.resource.data.promoPrice == null
+            || (request.resource.data.promoPrice is number
+                && request.resource.data.promoPrice > 0
+                && request.resource.data.promoPrice < resource.data.price));
+    }
+
 }
