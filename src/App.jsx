@@ -16,12 +16,16 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+// Feature: Favourites · owner 2410813
+import { FavouritesProvider } from './features/favourites/FavouritesProvider.jsx'
+import FavouritesPage from './features/favourites/FavouritesPage.jsx'
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
+          <FavouritesProvider>
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
@@ -33,6 +37,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="favourites" element={<FavouritesPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
 
@@ -52,6 +57,7 @@ function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+          </FavouritesProvider>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

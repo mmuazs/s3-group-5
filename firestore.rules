@@ -72,7 +72,18 @@ service cloud.firestore {
 
     // ── Feature rules go below, one block per member, by pull request ──
     // Start each block with:  // ── Feature: <name> · owner <matric> ──
-       // ── Feature: Allergen & halal info · owner 2415349 ──
+
+    // ── Feature: Favourites · owner 2410813 ──
+    // Only the signed-in owner can read or change users/{uid}/favourites.
+    // The document id must be <vendorId>_<itemId>, and only these five fields are allowed.
+    match /users/{uid}/favourites/{favId} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && favId == request.resource.data.vendorId + '_' + request.resource.data.itemId
+        && request.resource.data.keys().hasOnly(['itemId', 'vendorId', 'name', 'price', 'addedAt']);
+    }
+
+    // ── Feature: Allergen & halal info · owner 2415349 ──
     // Owner-only update of allergens + halal with valid values. Note: the base menu rule
     // above already lets the owner write any field, so this block documents my feature's
     // write path; tightening the base rule is a separate group decision.
