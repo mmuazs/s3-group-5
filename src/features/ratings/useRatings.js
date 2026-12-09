@@ -1,16 +1,15 @@
 // Feature: Ratings and reviews · owner 2414517
 import { useMemo } from "react";
-import { useSubscription } from "../../hooks/useSubscription";
+import { useSubscription } from "../../hooks/useSubscription.js";
 import {
   subscribeToStudentReviews,
   subscribeToVendorReviews,
-} from "./ratingsService";
+} from "./ratingsService.js";
 
 export function useVendorReviews(vendorId) {
-  const { data, loading, error } = useSubscription(
-    (onData, onError) => subscribeToVendorReviews(vendorId, onData, onError),
-    [vendorId],
-  );
+  const { data, loading, error } = useSubscription(subscribeToVendorReviews, [
+    vendorId,
+  ]);
 
   const reviews = data ?? [];
 
@@ -27,10 +26,7 @@ export function useVendorReviews(vendorId) {
 }
 
 export function useStudentReviewedOrderIds(studentUid) {
-  const { data } = useSubscription(
-    (onData, onError) => subscribeToStudentReviews(studentUid, onData, onError),
-    [studentUid],
-  );
+  const { data } = useSubscription(subscribeToStudentReviews, [studentUid]);
 
   return useMemo(() => {
     const ids = new Set();
