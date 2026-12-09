@@ -8,7 +8,7 @@ import { ALLERGENS, HALAL, halalOf, allergensOf, updateAllergens } from './aller
 import { useShopMenu } from './useShopMenu.js'
 
 function ItemRow({ shopId, item }) {
-  // Draft starts from the saved values; the row is re-created (key) after a save.
+ 
   const [halal, setHalal] = useState(halalOf(item))
   const [allergens, setAllergens] = useState(allergensOf(item))
   const [status, setStatus] = useState('')
@@ -17,6 +17,7 @@ function ItemRow({ shopId, item }) {
     || [...allergens].sort().join() !== [...allergensOf(item)].sort().join()
 
   function toggle(key) {
+    setStatus('')
     setAllergens((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))
   }
 
@@ -34,7 +35,7 @@ function ItemRow({ shopId, item }) {
     <li className="ae-row">
       <div className="ae-top">
         <p className="cart-name">{item.name}</p>
-        <select value={halal} onChange={(e) => setHalal(e.target.value)} aria-label={`Halal status for ${item.name}`}>
+        <select value={halal} onChange={(e) => { setStatus(''); setHalal(e.target.value) }} aria-label={`Halal status for ${item.name}`}>
           {Object.entries(HALAL).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </div>
@@ -70,7 +71,7 @@ function AllergenEditor({ shopId }) {
       {menu.length === 0 && <p className="muted">No menu items yet.</p>}
       <ul className="ae-list">
         {menu.map((item) => (
-          <ItemRow key={`${item.id}-${item.halal}-${allergensOf(item).join()}`} shopId={shopId} item={item} />
+           <ItemRow key={item.id} shopId={shopId} item={item} />
         ))}
       </ul>
     </section>

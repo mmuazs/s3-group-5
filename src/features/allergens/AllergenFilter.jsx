@@ -49,7 +49,7 @@ function AllergenFilter({ avoid, toggleAvoid, halalOnly, setHalalOnly, clear, sh
         </div>
       )}
 
-      {shown === 0 && <p className="af-empty">No items match your filter. Try removing one.</p>}
+           {shown === 0 && total > 0 && <p className="af-empty">No items match your filter. Try removing one.</p>}
     </section>
   )
 }

@@ -72,10 +72,10 @@ service cloud.firestore {
 
     // ── Feature rules go below, one block per member, by pull request ──
     // Start each block with:  // ── Feature: <name> · owner <matric> ──
-        // ── Feature: Allergen & halal info · owner 2415349 ──
-    
-    // The vendor who owns THIS shop may update only allergens + halal, with valid values.
-    // Everyone can already read menus (menu rule above), so students see the badges.
+       // ── Feature: Allergen & halal info · owner 2415349 ──
+    // Owner-only update of allergens + halal with valid values. Note: the base menu rule
+    // above already lets the owner write any field, so this block documents my feature's
+    // write path; tightening the base rule is a separate group decision.
     match /vendors/{shopId}/menu/{itemId} {
       allow update: if signedIn()
         && request.auth.uid == shopOwner(shopId)

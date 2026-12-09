@@ -17,7 +17,7 @@ export function useShopMenu(shopId) {
       collection(db, 'vendors', shopId, 'menu'),
       (snap) => {
         const menu = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
-        menu.sort((a, b) => a.name.localeCompare(b.name))
+        menu.sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
         setState({ shopId, menu, error: null })
       },
       (err) => setState({ shopId, menu: [], error: err.message }),
