@@ -86,7 +86,12 @@ service cloud.firestore {
         && request.resource.data.halal in ['certified', 'muslim-owned', 'not-halal', 'unknown'];
     }
   }
-      // ── Feature: Promotions  · owner 2418579 ──
+          // ── Feature: Promotions & vouchers · owner 2418579 ──
+    // Vendor-only write of own promo vouchers in `promos` (students read), plus owner-only
+    // update of `promoPrice` on menu items. Note: the base menu rule above already lets
+    // the owner write any field, so the menu block documents my feature's write path;
+    // tightening the base rule is a separate group decision.
+    
     match /promos/{promoId} {
       allow read: if signedIn();
       allow create: if signedIn()
