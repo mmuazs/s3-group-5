@@ -1,0 +1,12 @@
+/* Feature: Favourites · Owner: 2410813 */
+.fav-btn {
+  float: right;
+  background: none; border: 0; padding: 0.1rem 0.3rem;
+  font-size: 1.5rem; line-height: 1; color: #b3261e; cursor: pointer;
+}
+.fav-btn:focus-visible { outline: 2px solid var(--green); border-radius: 6px; }
+.fav-login { float: right; font-size: 0.8rem; }
+.fav-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.fav-shop { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }
+.fav-gone { margin-top: 1.5rem; }
+.fav-gone ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }

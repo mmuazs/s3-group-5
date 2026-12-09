@@ -1,6 +1,9 @@
+import FavouriteButton from '../features/favourites/FavouriteButton.jsx' // Favourites · 2410813
+
 function MenuItemCard({ item, onAdd }) {
   return (
     <article className="card menu-card">
+      <FavouriteButton item={item} />
       <div className="thumb" aria-hidden="true">{item.name.charAt(0)}</div>
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
