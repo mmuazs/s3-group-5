@@ -4,6 +4,7 @@ import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
+import AllergenEditor from '../features/allergens/AllergenEditor.jsx' // allergens
 import { Loading } from '../components/Status.jsx'
 
 function DashboardPage() {
@@ -18,6 +19,7 @@ function DashboardPage() {
                 onChange={(e) => setVendorOpen(vendor.id, e.target.checked)} /> Open now</label>
             <VendorOrders ownerUid={user.uid} />
             <MenuManager vendorId={vendor.id} />
+            <AllergenEditor shopId={vendor.id} /> {/* allergens */}
         </section>
     )
 }
