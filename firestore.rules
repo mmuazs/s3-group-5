@@ -70,7 +70,7 @@ service cloud.firestore {
         && resource.data.status == 'Received';
     }
 
-    / ── Feature rules go below, one block per member, by pull request ──
+    // ── Feature rules go below, one block per member, by pull request ──
     // Start each block with:  // ── Feature: <name> · owner <matric> ──
 
     // ── Feature: Favourites · owner 2410813 ──
