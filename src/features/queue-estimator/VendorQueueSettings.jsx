@@ -24,7 +24,7 @@ function VendorQueueSettings({ shopId }) {
   useEffect(() => {
     if (queue.loading || orders.loading) return
     if (queue.data?.openOrders !== openCount) {
-      saveOpenOrders(shopId, openCount).catch(() => {})
+      saveOpenOrders(shopId, openCount).catch((err) => console.error('openOrders write:', err))
     }
   }, [openCount, queue.loading, orders.loading, queue.data?.openOrders, shopId])
 
@@ -37,7 +37,8 @@ function VendorQueueSettings({ shopId }) {
     try {
       await savePrepMinutes(shopId, minutes)
       setMessage('Saved')
-    } catch {
+       } catch (err) {
+      console.error('prepMinutes write:', err)
       setMessage('Could not save')
     }
   }
