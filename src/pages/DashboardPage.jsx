@@ -5,6 +5,7 @@ import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import AllergenEditor from '../features/allergens/AllergenEditor.jsx' // allergens
+import VendorQueueSettings from '../features/queue-estimator/VendorQueueSettings.jsx' // queue estimator
 import { Loading } from '../components/Status.jsx'
 
 function DashboardPage() {
@@ -20,6 +21,7 @@ function DashboardPage() {
             <VendorOrders ownerUid={user.uid} />
             <MenuManager vendorId={vendor.id} />
             <AllergenEditor shopId={vendor.id} /> {/* allergens */}
+            <VendorQueueSettings shopId={vendor.id} /> {/* queue estimator */}
         </section>
     )
 }
