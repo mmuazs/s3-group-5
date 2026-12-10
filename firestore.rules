@@ -95,5 +95,21 @@ service cloud.firestore {
         && request.resource.data.allergens.size() <= 8
         && request.resource.data.halal in ['certified', 'muslim-owned', 'not-halal', 'unknown'];
     }
+        // ── Feature: Queue estimator · owner 2410463 ──
+    // Anyone can read a shop's queue info. Only that shop's owner can write it,
+    // and only prepMinutes (1-120) and openOrders (0 or more).
+    match /queueSettings/{shopId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.auth.uid == shopOwner(shopId)
+        && request.resource.data.shopId == shopId
+        && request.resource.data.keys().hasOnly(['shopId', 'prepMinutes', 'openOrders', 'updatedAt'])
+        && request.resource.data.get('prepMinutes', 10) is number
+        && request.resource.data.get('prepMinutes', 10) >= 1
+        && request.resource.data.get('prepMinutes', 10) <= 120
+        && request.resource.data.get('openOrders', 0) is number
+        && request.resource.data.get('openOrders', 0) >= 0;
+      allow delete: if false;
+    }
   }
 }
