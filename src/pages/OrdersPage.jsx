@@ -36,7 +36,7 @@ function OrdersPage() {
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
 
-            // Show review form if order is collected and not yet reviewed
+            {/* Show review form if order is collected and not yet reviewed */}
             {order.status === 'Collected' && !reviewedIds.has(order.id) && (
               <ReviewForm order={order} user={user} />
             )}
