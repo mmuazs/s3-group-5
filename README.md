@@ -20,7 +20,7 @@ Live: https://s3-group-5.web.app
 | Feature               | Problem it solves (who it helps)                                                           | Screen / route          | Firestore data                                                   | Offline strategy |
 | --------------------- | ------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------------------- | ---------------- |
 | Favourites            | Students re-find and reorder the dishes they buy often                                     | /favourites             | users/{uid}/favourites                                           | (Week 12)        |
-| Ratings               | Students don't know which shops have good food or service before spending money            | /vendor/:id             | ratings                                                          | Network-First    |
+| Ratings               | Students don't know which shops have good food or service before spending money            | /vendor/:id             | reviews                                                          | Network-First    |
 | Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id, /dashboard | allergens, halal on vendors/{id}/menu/{itemId}                   | (Week 12)        |
 | Promotions            | Students can see active deals, promo codes, or discounted items before ordering            | /vendor/:id/dashboard   | promoPrice, promoLabel, isPromoted on vendors/{id}/menu/{itemId} | Network First    |
 

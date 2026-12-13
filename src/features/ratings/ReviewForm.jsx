@@ -21,15 +21,11 @@ export default function ReviewForm({ order, user }) {
     setSubmitting(true);
     setError("");
     try {
-      await submitOrderReview({
+            await submitOrderReview({
         orderId: order.id,
         vendorId: order.vendorId,
         studentUid: user.uid,
-        studentName:
-          order.studentName ||
-          user.displayName ||
-          user.email?.split("@")[0] ||
-          "Student",
+        studentName: order.studentName || user.displayName || "Student",
         rating,
         comment: trimmed,
       });

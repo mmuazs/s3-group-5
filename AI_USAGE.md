@@ -27,7 +27,7 @@ Did not use AI? Write "None" under Tool(s).
 - One thing the AI got wrong and how I fixed it:
   - The AI put item.halal and the allergens inside the row's React key in AllergenEditor. Firestore updates the snapshot locally as soon as you save, so the key changed and the row remounted before the save finished, and "Saved ✓" or the error message never showed. My reviewer spotted it; I changed the key to item.id so the row keeps its status.
 
-  ## 2414517 · Ratings
+## 2414517 · Ratings
 
 ### Week 10
 
@@ -40,5 +40,5 @@ Did not use AI? Write "None" under Tool(s).
   Changed: I adjusted the rules and the OrdersPage.jsx button to match our app's exact field names (like studentUid and the 'Collected' status string).
   Rejected: I didn't update the shop's average rating directly in the database. Instead, I calculate the average live on VendorPage.jsx. This keeps my feature simple and avoids messing with the base app's shop write rules.
 
--One thing AI got wrong & how I fixed it:
-Gemini told me to use addDoc to save reviews, but that creates random IDs and would let someone review the same order twice (breaking my rule). I switched it to setDoc(doc(db, "reviews", orderId), ...) so the order ID is always the document ID. I also added a quick check in VendorPage.jsx to prevent a NaN error if a shop has zero reviews.
+- One thing AI got wrong & how I fixed it:
+  Gemini told me to use addDoc to save reviews, but that creates random IDs and would let someone review the same order twice (breaking my rule). I switched it to setDoc(doc(db, "reviews", orderId), ...) so the order ID is always the document ID. I also added a quick check in VendorPage.jsx to prevent a NaN error if a shop has zero reviews.

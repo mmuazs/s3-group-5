@@ -96,7 +96,7 @@ service cloud.firestore {
         && request.resource.data.halal in ['certified', 'muslim-owned', 'not-halal', 'unknown'];
     }
 
-        // ── Feature: Ratings and reviews · owner 2414517 ──
+    // ── Feature: Ratings and reviews · owner 2414517 ──
     // Anyone can read shop reviews. Only the student who placed a Collected order
     // can create one review (doc id == orderId); updates and deletes stay blocked.
     match /reviews/{orderId} {
