@@ -42,3 +42,13 @@ Did not use AI? Write "None" under Tool(s).
 
 - One thing AI got wrong & how I fixed it:
   Gemini told me to use addDoc to save reviews, but that creates random IDs and would let someone review the same order twice (breaking my rule). I switched it to setDoc(doc(db, "reviews", orderId), ...) so the order ID is always the document ID. I also added a quick check in VendorPage.jsx to prevent a NaN error if a shop has zero reviews.
+
+## 2410463 · Queue estimator
+
+### Week 10
+
+<!-- Added by the Setup Lead at merge time. 2410463: please fill in every field below. Write "None" under Tool(s) if you did not use AI. -->
+- Tool(s):
+- What I asked for:
+- What I kept, changed or rejected, and why:
+- One thing the AI got wrong and how I fixed it:

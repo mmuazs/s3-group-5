@@ -9,7 +9,7 @@ Live: https://s3-group-5.web.app
 | ------- | ---------- | ------------------- | --------------------- | ------------------ | ----------------------- |
 | 2410813 | Setup lead | Los Pollos Hermanos | Favourites            | feature-favourites | src/features/favourites |
 | 2414517 | Member     | Rahmat Restaurant   | Ratings               | feature-ratings    | src/features/ratings    |
-| 2410463 | Member     | Ideal Bistro        | Estimated queue time  | feature-queue_time | src/features/queue_time |
+| 2410463 | Member     | Ideal Bistro        | Estimated queue time  | feature-queue-estimator | src/features/queue-estimator |
 | 2415349 | Member     | Krusty Krab         | Allergen & halal info | feature-allergens  | src/features/allergens  |
 | 2418579 | Member     | Mene Cafe           | Promotions            | feature-promotions | src/features/promotions |
 
