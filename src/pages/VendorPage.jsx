@@ -5,6 +5,7 @@ import { Loading, ErrorMessage } from '../components/Status.jsx'
 import AllergenFilter from '../features/allergens/AllergenFilter.jsx'          // allergens
 import { useAllergenFilter } from '../features/allergens/useAllergenFilter.js' // allergens
 import QueueBadge from '../features/queue-estimator/QueueBadge.jsx' // queue estimator
+import VendorReviews from '../features/ratings/VendorReviews.jsx' // ratings
 
 function VendorPage() {
   const { id } = useParams()
@@ -30,6 +31,7 @@ function VendorPage() {
       <AllergenFilter {...filter} shown={filter.filtered.length} total={items.length} /> {/* allergens */}
       <QueueBadge shopId={id} /> {/* queue estimator */}
       <MenuList items={filter.filtered} />
+      <VendorReviews vendorId={id} /> {/* ratings and reviews */}
     </section>
   )
 }
