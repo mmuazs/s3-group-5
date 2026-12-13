@@ -47,8 +47,8 @@ Did not use AI? Write "None" under Tool(s).
 
 ### Week 10
 
-<!-- Added by the Setup Lead at merge time. 2410463: please fill in every field below. Write "None" under Tool(s) if you did not use AI. -->
 - Tool(s):
+  None
 - What I asked for:
 - What I kept, changed or rejected, and why:
 - One thing the AI got wrong and how I fixed it:
