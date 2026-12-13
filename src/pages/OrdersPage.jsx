@@ -2,9 +2,14 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import OrderStatus from '../components/OrderStatus.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useAuth } from "../hooks/useAuth.js";
+import ReviewForm from "../features/ratings/ReviewForm.jsx";
+import { useStudentReviewedOrderIds } from "../features/ratings/useRatings.js";
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
+  const { user } = useAuth();
+  const reviewedIds = useStudentReviewedOrderIds(user?.uid);
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
@@ -30,6 +35,23 @@ function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+
+            {/* Show review form if order is collected and not yet reviewed */}
+            {order.status === 'Collected' && !reviewedIds.has(order.id) && (
+              <ReviewForm order={order} user={user} />
+            )}
+            {reviewedIds.has(order.id) && (
+              <span
+                style={{
+                  fontSize: '0.8rem',
+                  color: '#0f766e',
+                  fontWeight: 600,
+                }}
+              >
+                ✓ Reviewed
+              </span>
+            )}
+
           </li>
         ))}
       </ul>

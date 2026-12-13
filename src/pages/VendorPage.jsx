@@ -4,6 +4,7 @@ import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import AllergenFilter from '../features/allergens/AllergenFilter.jsx'          // allergens
 import { useAllergenFilter } from '../features/allergens/useAllergenFilter.js' // allergens
+import VendorReviews from '../features/ratings/VendorReviews.jsx'
 
 function VendorPage() {
   const { id } = useParams()
@@ -28,6 +29,7 @@ function VendorPage() {
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <AllergenFilter {...filter} shown={filter.filtered.length} total={items.length} /> {/* allergens */}
       <MenuList items={filter.filtered} />
+     <VendorReviews vendorId={id} /> {/* ratings and reviews */}
     </section>
   )
 }
