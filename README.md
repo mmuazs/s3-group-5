@@ -17,18 +17,19 @@ Live: https://s3-group-5.web.app
 
 ## Features
 
-| Feature               | Problem it solves (who it helps)                                                           | Screen / route                 | Firestore data                                              | Offline strategy |
-| --------------------- | ------------------------------------------------------------------------------------------ | ------------------------------ | ----------------------------------------------------------- | ---------------- |
-| Favourites            | Students re-find and reorder the dishes they buy often                                     | /favourites                    | users/{uid}/favourites                                      | (Week 12)        |
-| Reviews               | Students don't know which shops have good food or service before spending money            | /vendor/:id                    | reviews                                                     | Network-First    |
-| Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id, /dashboard        | allergens, halal on vendors/{id}/menu/{itemId}              | (Week 12)        |
-| Promotions            | Students can see active deals, promo codes, or discounted items before ordering            | /vendor/:id, /dashboard, /cart | promoPrice on vendors/{id}/menu/{itemId}; promos collection | Network First    |
+| Feature               | Problem it solves (who it helps)                                                           | Screen / route                                                         | Firestore data                                                                  | Offline strategy |
+| --------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------- |
+| Favourites            | Students re-find and reorder the dishes they buy often                                     | /vendor/:id (heart on menu card), /favourites                          | users/{uid}/favourites                                                          | (Week 12)        |
+| Ratings               | Students don't know which shops have good food or service before spending money            | /vendor/:id (reviews), /orders (review a collected order)              | reviews/{orderId}                                                               | Network-First    |
+| Estimated queue time  | Students don't know how long they will wait before ordering at a busy shop                 | /vendor/:id (wait-time badge), /dashboard (vendor settings)            | queueSettings/{shopId}                                                          | (Week 12)        |
+| Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id (badges + filter), /dashboard (editor)                     | allergens, halal on vendors/{id}/menu/{itemId}                                  | (Week 12)        |
+| Promotions            | Students can see active deals, promo codes, or discounted items before ordering            | /vendor/:id (promo prices), /cart (voucher code), /dashboard (manager) | promoPrice on vendors/{id}/menu/{itemId}; promos; promoCode, discount on orders | Network-First    |
 
 ## Run it
 
 1. git clone https://github.com/mmuazs/s3-group-5.git && cd s3-group-5
 2. npm install
-3. Create .env.local with the VITE*FIREBASE\_* 'keys' (from the group chat, never on GitHub)
+3. Create .env.local with the `VITE_FIREBASE_*` keys (from the group chat, never on GitHub)
 4. npm run dev
 
 ## Test accounts (for the demo; passwords shared privately)
