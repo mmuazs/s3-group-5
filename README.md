@@ -5,24 +5,24 @@ Live: https://s3-group-5.web.app
 
 ## Members
 
-| Matric  | Role       | Shop                | Feature               | Branch             | Folder                  |
-| ------- | ---------- | ------------------- | --------------------- | ------------------ | ----------------------- |
-| 2410813 | Setup lead | Los Pollos Hermanos | Favourites            | feature-favourites | src/features/favourites |
-| 2414517 | Member     | Rahmat Restaurant   | Ratings               | feature-ratings    | src/features/ratings    |
+| Matric  | Role       | Shop                | Feature               | Branch                  | Folder                       |
+| ------- | ---------- | ------------------- | --------------------- | ----------------------- | ---------------------------- |
+| 2410813 | Setup lead | Los Pollos Hermanos | Favourites            | feature-favourites      | src/features/favourites      |
+| 2414517 | Member     | Rahmat Restaurant   | Ratings               | feature-ratings         | src/features/ratings         |
 | 2410463 | Member     | Ideal Bistro        | Estimated queue time  | feature-queue-estimator | src/features/queue-estimator |
-| 2415349 | Member     | Krusty Krab         | Allergen & halal info | feature-allergens  | src/features/allergens  |
-| 2418579 | Member     | Mene Cafe           | Promotions            | feature-promotions | src/features/promotions |
+| 2415349 | Member     | Krusty Krab         | Allergen & halal info | feature-allergens       | src/features/allergens       |
+| 2418579 | Member     | Mene Cafe           | Promotions            | feature-promotions      | src/features/promotions      |
 
 <!-- Each member adds their own row on their shop-<matric> branch. -->
 
 ## Features
 
-| Feature               | Problem it solves (who it helps)                                                           | Screen / route          | Firestore data                                                   | Offline strategy |
-| --------------------- | ------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------------------- | ---------------- |
-| Favourites            | Students re-find and reorder the dishes they buy often                                     | /favourites             | users/{uid}/favourites                                           | (Week 12)        |
-| Ratings               | Students don't know which shops have good food or service before spending money            | /vendor/:id             | reviews                                                          | Network-First    |
-| Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id, /dashboard | allergens, halal on vendors/{id}/menu/{itemId}                   | (Week 12)        |
-| Promotions            | Students can see active deals, promo codes, or discounted items before ordering            | /vendor/:id/dashboard   | promoPrice, promoLabel, isPromoted on vendors/{id}/menu/{itemId} | Network First    |
+| Feature               | Problem it solves (who it helps)                                                           | Screen / route                 | Firestore data                                              | Offline strategy |
+| --------------------- | ------------------------------------------------------------------------------------------ | ------------------------------ | ----------------------------------------------------------- | ---------------- |
+| Favourites            | Students re-find and reorder the dishes they buy often                                     | /favourites                    | users/{uid}/favourites                                      | (Week 12)        |
+| Reviews               | Students don't know which shops have good food or service before spending money            | /vendor/:id                    | reviews                                                     | Network-First    |
+| Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id, /dashboard        | allergens, halal on vendors/{id}/menu/{itemId}              | (Week 12)        |
+| Promotions            | Students can see active deals, promo codes, or discounted items before ordering            | /vendor/:id, /dashboard, /cart | promoPrice on vendors/{id}/menu/{itemId}; promos collection | Network First    |
 
 ## Run it
 
@@ -37,7 +37,7 @@ Live: https://s3-group-5.web.app
 | ------- | ----------------------- |
 | Admin   | admin@test.com          |
 | Vendor  | vendor-2410813@test.com |
-| Student | student@test.com        |
+| Student | student1@test.com       |
 
 ## Tech
 

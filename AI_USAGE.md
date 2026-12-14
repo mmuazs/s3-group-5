@@ -27,6 +27,22 @@ Did not use AI? Write "None" under Tool(s).
 - One thing the AI got wrong and how I fixed it:
   - The AI put item.halal and the allergens inside the row's React key in AllergenEditor. Firestore updates the snapshot locally as soon as you save, so the key changed and the row remounted before the save finished, and "Saved ✓" or the error message never showed. My reviewer spotted it; I changed the key to item.id so the row keeps its status.
 
+## 2418579 · Promotions
+
+- Tool(s):
+  Gemini
+- What I asked for:
+  - Implementation help for the Promotions & Vouchers feature in CampusEats: allowing vendors to set item price cuts and create promo vouchers in a slide-out sidebar and allowing students to apply voucher codes at checkout.
+  - Matching firestore.rules blocks for promos and item promoPrice updates using shopOwner(shopId).
+  - Troubleshooting runtime errors and UI adjustments after testing.
+- What I kept, changed, or rejected, and why:
+  - Kept the promos collection design and checkout voucher flow so vendors manage promos and students apply codes at checkout.
+  - Changed the styling setup to use only a single global src/index.css file instead of creating a separate promotions.css file, keeping styles centralized across the project.
+  - Changed the item price cut input in PromotionsManager.jsx to clear back to empty after saving a cut price so the input field resets cleanly while the live discounted price and clear option remain visible.
+- Issues found and how I fixed them:
+  - Cart variable ordering (CartProvider.jsx): An initial edit placed total before cart was declared in CartProvider.jsx, causing Uncaught ReferenceError: cart is not defined; moving const [cart, setCart] = useLocalStorage(...) first resolved the error.
+  - Firestore permissions on voucher creation (firestore.rules): Creating a voucher failed with Missing or insufficient permissions until the promos security rules were added and published to Firestore and tested with an account matching the shop owner.
+
 ## 2414517 · Ratings
 
 ### Week 10

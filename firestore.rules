@@ -136,5 +136,32 @@ service cloud.firestore {
         && request.resource.data.vendorId == get(/databases/$(database)/documents/orders/$(orderId)).data.vendorId;
     }
 
+    // ── Feature: Promotions & vouchers · owner 2418579 ──
+    // Vendor-only write of own promo vouchers in `promos` (students read), plus owner-only
+    // update of `promoPrice` on menu items. Note: the base menu rule above already lets
+    // the owner write any field, so the menu block documents my feature's write path;
+    // tightening the base rule is a separate group decision.
+    match /promos/{promoId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && shopOwner(request.resource.data.shopId) == request.auth.uid
+        && request.resource.data.value > 0
+        && request.resource.data.discountType in ['fixed', 'percent']
+        && request.resource.data.scope in ['all', 'items'];
+      allow update, delete: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /vendors/{shopId}/menu/{itemId} {
+      allow update: if signedIn()
+        && request.auth.uid == shopOwner(shopId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['promoPrice'])
+        && (request.resource.data.promoPrice == null
+            || (request.resource.data.promoPrice is number
+                && request.resource.data.promoPrice > 0
+                && request.resource.data.promoPrice < resource.data.price));
+    }
+
   }
 }
