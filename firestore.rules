@@ -72,8 +72,18 @@ service cloud.firestore {
 
     // ── Feature rules go below, one block per member, by pull request ──
     // Start each block with:  // ── Feature: <name> · owner <matric> ──
-       
-       // ── Feature: Allergen & halal info · owner 2415349 ──
+
+    // ── Feature: Favourites · owner 2410813 ──
+    // Only the signed-in owner can read or change users/{uid}/favourites.
+    // The document id must be <vendorId>_<itemId>, and only these five fields are allowed.
+    match /users/{uid}/favourites/{favId} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && favId == request.resource.data.vendorId + '_' + request.resource.data.itemId
+        && request.resource.data.keys().hasOnly(['itemId', 'vendorId', 'name', 'price', 'addedAt']);
+    }
+
+    // ── Feature: Allergen & halal info · owner 2415349 ──
     // Owner-only update of allergens + halal with valid values. Note: the base menu rule
     // above already lets the owner write any field, so this block documents my feature's
     // write path; tightening the base rule is a separate group decision.
@@ -85,13 +95,52 @@ service cloud.firestore {
         && request.resource.data.allergens.size() <= 8
         && request.resource.data.halal in ['certified', 'muslim-owned', 'not-halal', 'unknown'];
     }
-  }
-          // ── Feature: Promotions & vouchers · owner 2418579 ──
+
+    // ── Feature: Queue estimator · owner 2410463 ──
+    // Anyone can read a shop's queue info. Only that shop's owner can write it,
+    // and only prepMinutes (1-120) and openOrders (0 or more).
+    match /queueSettings/{shopId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.auth.uid == shopOwner(shopId)
+        && request.resource.data.shopId == shopId
+        && request.resource.data.keys().hasOnly(['shopId', 'prepMinutes', 'openOrders', 'updatedAt'])
+        && request.resource.data.get('prepMinutes', 10) is number
+        && request.resource.data.get('prepMinutes', 10) >= 1
+        && request.resource.data.get('prepMinutes', 10) <= 120
+        && request.resource.data.get('openOrders', 0) is number
+        && request.resource.data.get('openOrders', 0) >= 0;
+      allow delete: if false;
+    }
+
+    // ── Feature: Ratings and reviews · owner 2414517 ──
+    // Anyone can read shop reviews. Only the student who placed a Collected order
+    // can create one review (doc id == orderId); updates and deletes stay blocked.
+    match /reviews/{orderId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'orderId', 'vendorId', 'studentUid', 'studentName', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.orderId == orderId
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 3
+        && request.resource.data.comment.size() <= 300
+        && exists(/databases/$(database)/documents/orders/$(orderId))
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.studentUid == request.auth.uid
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.status == 'Collected'
+        && request.resource.data.vendorId == get(/databases/$(database)/documents/orders/$(orderId)).data.vendorId;
+    }
+
+    // ── Feature: Promotions & vouchers · owner 2418579 ──
     // Vendor-only write of own promo vouchers in `promos` (students read), plus owner-only
     // update of `promoPrice` on menu items. Note: the base menu rule above already lets
     // the owner write any field, so the menu block documents my feature's write path;
     // tightening the base rule is a separate group decision.
-    
     match /promos/{promoId} {
       allow read: if signedIn();
       allow create: if signedIn()
@@ -114,4 +163,5 @@ service cloud.firestore {
                 && request.resource.data.promoPrice < resource.data.price));
     }
 
+  }
 }

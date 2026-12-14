@@ -1,3 +1,4 @@
+import FavouriteButton from "../features/favourites/FavouriteButton.jsx"; // Favourites · 2410813
 import AllergenBadges from "../features/allergens/AllergenBadges.jsx";
 import {
   effectivePrice,

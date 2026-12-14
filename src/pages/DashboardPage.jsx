@@ -6,6 +6,7 @@ import VendorOrders from "../components/VendorOrders.jsx";
 import MenuManager from "../components/MenuManager.jsx";
 import AllergenEditor from "../features/allergens/AllergenEditor.jsx"; // allergens
 import PromotionsManager from "../features/promotions/PromotionsManager.jsx"; // promotions
+import VendorQueueSettings from "../features/queue-estimator/VendorQueueSettings.jsx"; // queue estimator
 import { Loading } from "../components/Status.jsx";
 
 function DashboardPage() {
@@ -33,6 +34,7 @@ function DashboardPage() {
       </label>
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
+      <VendorQueueSettings shopId={vendor.id} /> {/* queue estimator */}
       <AllergenEditor shopId={vendor.id} /> {/* allergens */}
       <PromotionsManager vendor={vendor} ownerUid={user.uid} />{" "}
       {/* promotions */}

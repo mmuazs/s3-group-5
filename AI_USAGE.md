@@ -31,14 +31,40 @@ Did not use AI? Write "None" under Tool(s).
 
 - Tool(s):
   Gemini
-  What I asked for:
-- Implementation help for the Promotions & Vouchers feature in CampusEats: allowing vendors to set item price cuts and create promo vouchers in a slide-out sidebar and allowing students to apply voucher codes at checkout
-- Matching firestore.rules blocks for promos and item promoPrice updates using shopOwner(shopId).
-- Troubleshooting runtime errors and UI adjustments after testing.
-  What I kept, changed, or rejected, and why:
-- Kept the promos collection design and checkout voucher flow so vendors manage promos and students apply codes at checkout.
-- Changed the styling setup to use only a single global src/index.css file instead of creating a separate promotions.css file, keeping styles centralized across the project.
-- Changed the item price cut input in PromotionsManager.jsx to clear back to empty after saving a cut price so the input field resets cleanly while the live discounted price and clear option remain visible.
-  Issues found and how I fixed them:
-- Cart variable ordering (CartProvider.jsx): An initial edit placed total before cart was declared in CartProvider.jsx, causing Uncaught ReferenceError: cart is not defined; moving const [cart, setCart] = useLocalStorage(...) first resolved the error.
-- Firestore permissions on voucher creation (firestore.rules): Creating a voucher failed with Missing or insufficient permissions until the promos security rules were added and published to Firestore and tested with an account matching the shop owner.
+- What I asked for:
+  - Implementation help for the Promotions & Vouchers feature in CampusEats: allowing vendors to set item price cuts and create promo vouchers in a slide-out sidebar and allowing students to apply voucher codes at checkout.
+  - Matching firestore.rules blocks for promos and item promoPrice updates using shopOwner(shopId).
+  - Troubleshooting runtime errors and UI adjustments after testing.
+- What I kept, changed, or rejected, and why:
+  - Kept the promos collection design and checkout voucher flow so vendors manage promos and students apply codes at checkout.
+  - Changed the styling setup to use only a single global src/index.css file instead of creating a separate promotions.css file, keeping styles centralized across the project.
+  - Changed the item price cut input in PromotionsManager.jsx to clear back to empty after saving a cut price so the input field resets cleanly while the live discounted price and clear option remain visible.
+- Issues found and how I fixed them:
+  - Cart variable ordering (CartProvider.jsx): An initial edit placed total before cart was declared in CartProvider.jsx, causing Uncaught ReferenceError: cart is not defined; moving const [cart, setCart] = useLocalStorage(...) first resolved the error.
+  - Firestore permissions on voucher creation (firestore.rules): Creating a voucher failed with Missing or insufficient permissions until the promos security rules were added and published to Firestore and tested with an account matching the shop owner.
+
+## 2414517 · Ratings
+
+### Week 10
+
+- Tool(s):
+  Gemini
+- What I asked for:
+  How to set up the reviews/{orderId} structure and security rules so only students with a 'Collected' order can review. Also, how to connect the review form in OrdersPage.jsx, show the stars on VendorPage.jsx, and test it in the Firebase Rules Playground.
+- What I kept, changed, or rejected:
+  Kept: Using orderId as the document ID (reviews/{orderId}) instead of random IDs. It's cleaner and guarantees one review per order.
+  Changed: I adjusted the rules and the OrdersPage.jsx button to match our app's exact field names (like studentUid and the 'Collected' status string).
+  Rejected: I didn't update the shop's average rating directly in the database. Instead, I calculate the average live on VendorPage.jsx. This keeps my feature simple and avoids messing with the base app's shop write rules.
+
+- One thing AI got wrong & how I fixed it:
+  Gemini told me to use addDoc to save reviews, but that creates random IDs and would let someone review the same order twice (breaking my rule). I switched it to setDoc(doc(db, "reviews", orderId), ...) so the order ID is always the document ID. I also added a quick check in VendorPage.jsx to prevent a NaN error if a shop has zero reviews.
+
+## 2410463 · Queue estimator
+
+### Week 10
+
+- Tool(s):
+  None
+- What I asked for:
+- What I kept, changed or rejected, and why:
+- One thing the AI got wrong and how I fixed it:
