@@ -11,6 +11,7 @@ function MenuItemCard({ item, onAdd }) {
 
   return (
     <article className="card menu-card">
+      <FavouriteButton item={item} />
       <div className="thumb" aria-hidden="true">
         {item.name.charAt(0)}
       </div>
