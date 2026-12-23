@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useCart } from '../../hooks/useCart.js'
 import { useVendors } from '../../hooks/useVendors.js'
+import { useOnlineStatus } from '../../hooks/useOnlineStatus.js'
 import MenuItemCard from '../../components/MenuItemCard.jsx'
 import { Loading, ErrorMessage } from '../../components/Status.jsx'
 import { useFavourites } from './useFavourites.js'
@@ -17,6 +18,7 @@ function FavouritesPage() {
     favourites.map((f) => f.vendorId),
   )
   const { addToCart } = useCart()
+  const online = useOnlineStatus()
   const [message, setMessage] = useState('')
 
   if (favLoading || vendorsLoading || menusLoading) return <Loading />
@@ -25,12 +27,12 @@ function FavouritesPage() {
 
   // Join each saved dish with its live menu item and its shop.
   const groups = [] // [{ vendor, items }], one entry per shop
-  const gone = [] // saved dishes the shop has removed (or the shop is gone)
+  const missing = [] // saved dishes we have no menu item for
   for (const fav of favourites) {
     const vendor = vendors.find((v) => v.id === fav.vendorId)
     const live = menus[fav.vendorId]?.find((i) => i.id === fav.itemId)
     if (!vendor || !live) {
-      gone.push(fav)
+      missing.push(fav)
       continue
     }
     // Same extra fields as VendorPage adds, so checkout can split orders per shop.
@@ -55,7 +57,11 @@ function FavouritesPage() {
     return (
       <section>
         <h2 className="section-title">My favourites</h2>
-        <p className="muted">No favourites yet. Tap ♡ on any dish to save it here.</p>
+        <p className="muted">
+          {online
+            ? 'No favourites yet. Tap ♡ on any dish to save it here.'
+            : 'You are offline and no favourites are saved on this device yet.'}
+        </p>
         <p><Link to="/">Browse the shops</Link></p>
       </section>
     )
@@ -64,6 +70,13 @@ function FavouritesPage() {
   return (
     <section>
       <h2 className="section-title">My favourites</h2>
+
+      {!online && (
+        <p className="fav-offline" role="status">
+          You are offline. These are your saved dishes, so prices may have changed.
+          Hearts you tap now are kept and sync when you are back online.
+        </p>
+      )}
 
       <div className="fav-toolbar">
         <button
@@ -94,16 +107,22 @@ function FavouritesPage() {
         </div>
       ))}
 
-      {gone.length > 0 && (
+      {/* Offline, a missing dish may only mean its menu was never saved on this
+          device, so show the saved name and price and don't offer Remove. */}
+      {missing.length > 0 && (
         <div className="card fav-gone">
-          <h3>No longer on the menu</h3>
+          <h3>{online ? 'No longer on the menu' : 'Menu not saved on this device'}</h3>
           <ul>
-            {gone.map((fav) => (
+            {missing.map((fav) => (
               <li key={fav.id}>
                 {fav.name}{' '}
-                <button type="button" className="link danger" onClick={() => removeFavourite(fav.id)}>
-                  Remove
-                </button>
+                {online ? (
+                  <button type="button" className="link danger" onClick={() => removeFavourite(fav.id)}>
+                    Remove
+                  </button>
+                ) : (
+                  <span className="muted">RM {Number(fav.price).toFixed(2)}</span>
+                )}
               </li>
             ))}
           </ul>
