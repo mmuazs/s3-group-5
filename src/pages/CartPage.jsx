@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { useCart } from "../hooks/useCart.js";
+import { useOnlineStatus } from "../hooks/useOnlineStatus.js";
 import { placeOrders } from "../services/orders.js";
 import { calculatePromoDiscount } from "../features/promotions/promotions.js";
 import CartItem from "../components/CartItem.jsx";
@@ -10,9 +11,11 @@ import CheckoutForm from "../components/CheckoutForm.jsx";
 function CartPage() {
   const { cart, total, changeQty, removeFromCart, clearCart } = useCart();
   const { user } = useAuth();
+  const online = useOnlineStatus();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [appliedPromo, setAppliedPromo] = useState(null);
+  const [placing, setPlacing] = useState(false);
 
   const validCart = cart.filter((line) => line && line.item);
   const discount = calculatePromoDiscount(validCart, appliedPromo);
@@ -20,12 +23,14 @@ function CartPage() {
 
   async function handlePlaceOrder(details) {
     setError("");
+    setPlacing(true); // stops a second tap from sending the same order again
     try {
       await placeOrders(user, validCart, details);
       clearCart();
       navigate("/orders");
     } catch (err) {
       setError(`Could not place the order: ${err.message}`);
+      setPlacing(false);
     }
   }
 
@@ -75,6 +80,8 @@ function CartPage() {
             appliedPromo={appliedPromo}
             onApplyPromo={setAppliedPromo}
             onPlaceOrder={handlePlaceOrder}
+            online={online}
+            placing={placing}
           />
         </div>
       </div>
