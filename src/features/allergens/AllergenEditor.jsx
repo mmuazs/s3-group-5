@@ -8,7 +8,7 @@ import { ALLERGENS, HALAL, halalOf, allergensOf, updateAllergens } from './aller
 import { useShopMenu } from './useShopMenu.js'
 
 function ItemRow({ shopId, item }) {
- 
+
   const [halal, setHalal] = useState(halalOf(item))
   const [allergens, setAllergens] = useState(allergensOf(item))
   const [status, setStatus] = useState('')
@@ -21,15 +21,14 @@ function ItemRow({ shopId, item }) {
     setAllergens((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))
   }
 
-  async function handleSave() {
-    setStatus('Saving…')
-    try {
-      await updateAllergens(shopId, item.id, { allergens, halal })
-      setStatus('Saved ✓')
-    } catch (err) {
-      setStatus(`Could not save: ${err.code ?? err.message}`)
-    }
+  // Don't wait for the save: offline, it only finishes after reconnecting.
+  function handleSave() {
+    setStatus('')
+    updateAllergens(shopId, item.id, { allergens, halal })
+      .then(() => setStatus('Saved ✓'))
+      .catch((err) => setStatus(`Could not save: ${err.code ?? err.message}`))
   }
+
 
   return (
     <li className="ae-row">
@@ -52,15 +51,15 @@ function ItemRow({ shopId, item }) {
       </div>
       <div className="ae-actions">
         <button type="button" className="btn btn-small" disabled={!changed} onClick={handleSave}>Save</button>
-        {status && <span className="muted">{status}</span>}
-      </div>
+        {item.pending
+          ? <span className="muted">Saved on this device · waiting to sync</span>
+          : status && <span className="muted">{status}</span>}      </div>
     </li>
   )
 }
 
 function AllergenEditor({ shopId }) {
-  const { menu, loading, error } = useShopMenu(shopId)
-
+  const { menu, fromCache, loading, error } = useShopMenu(shopId)
   if (loading) return <p className="muted">Loading menu…</p>
   if (error) return <p className="field-error">{error}</p>
 
@@ -68,10 +67,14 @@ function AllergenEditor({ shopId }) {
     <section className="card allergen-editor">
       <h3>🥗 Allergens & halal</h3>
       <p className="muted">Tick what each item contains and set its halal status. Students see this on your menu and can filter by it.</p>
-      {menu.length === 0 && <p className="muted">No menu items yet.</p>}
+      {menu.length === 0 && (
+        <p className="muted">
+          {fromCache ? 'Menu not saved on this device yet. Connect once to download it.' : 'No menu items yet.'}
+        </p>
+      )}
       <ul className="ae-list">
         {menu.map((item) => (
-           <ItemRow key={item.id} shopId={shopId} item={item} />
+          <ItemRow key={item.id} shopId={shopId} item={item} />
         ))}
       </ul>
     </section>
