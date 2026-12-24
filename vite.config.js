@@ -26,7 +26,17 @@ export default defineConfig({
         runtimeCaching: [
           // Each member adds their own block here by pull request, starting with:
           // ── Feature: <name> · owner <matric> ──
-                    // ── Feature: Allergen & halal info · owner 2415349 ──
+
+          // ── Feature: Favourites · owner 2410813 ──
+          // Favourites come from Firestore as a live stream, not as files, so there is
+          // nothing useful for Workbox to store. The offline copy is Firestore's own
+          // cache (persistentLocalCache in src/firebase.js).
+          {
+            urlPattern: ({ url }) => url.hostname === 'firestore.googleapis.com',
+            handler: 'NetworkOnly',
+          },
+
+          // ── Feature: Allergen & halal info · owner 2415349 ──
           // Allergen data comes from Firestore, which has its own offline cache.
           // This route covers menu photos (the photoUrl field on the same menu items).
           {

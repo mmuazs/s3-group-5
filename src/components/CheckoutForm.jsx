@@ -36,6 +36,8 @@ function CheckoutForm({
   appliedPromo,
   onApplyPromo,
   onPlaceOrder,
+  online = true,
+  placing = false,
 }) {
   const [values, setValues] = useState({
     name: defaultName,
@@ -104,8 +106,14 @@ function CheckoutForm({
         onApplyPromo={onApplyPromo}
       />
 
-      <button type="submit" className="btn">
-        Place order
+      {!online && (
+        <p className="field-error" role="status">
+          You are offline. Your cart is saved; place the order when you are back
+          online.
+        </p>
+      )}
+      <button type="submit" className="btn" disabled={!online || placing}>
+        {placing ? "Placing order…" : "Place order"}
       </button>
     </form>
   );

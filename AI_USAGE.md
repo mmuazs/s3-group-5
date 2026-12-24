@@ -13,6 +13,13 @@ Did not use AI? Write "None" under Tool(s).
 - What I kept, changed or rejected, and why:
 - One thing the AI got wrong and how I fixed it:
 
+### Week 12
+
+- Tool(s): Claude
+- What I asked: Do the PWA setup (vite-plugin-pwa config, icons, Firestore offline cache)
+- What I kept, changed or rejected, and why:
+- One thing the AI got wrong and how I fixed it:
+
 ## 2415349 · Allergen & halal info
 
 - Tool(s):
