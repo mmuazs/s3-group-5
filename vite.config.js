@@ -1,6 +1,6 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import { VitePWA } from 'vite-plugin-pwa'
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -8,35 +8,46 @@ export default defineConfig({
     react(),
     // ── PWA app shell · owner 2410813 ──
     VitePWA({
-      registerType: 'autoUpdate', // a new deploy replaces the old service worker by itself
+      registerType: "autoUpdate", // a new deploy replaces the old service worker by itself
       manifest: {
-        name: 'CampusEats · s3-group-5',
-        short_name: 'CampusEats',
-        start_url: '/',
-        display: 'standalone', // opens like an app, without the browser bar
-        theme_color: '#00685e',
-        background_color: '#f7f8fa',
+        name: "CampusEats · s3-group-5",
+        short_name: "CampusEats",
+        start_url: "/",
+        display: "standalone", // opens like an app, without the browser bar
+        theme_color: "#00685e",
+        background_color: "#f7f8fa",
         icons: [
-          { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
         ],
       },
       workbox: {
-        navigateFallback: '/index.html', // app shell for every route
+        navigateFallback: "/index.html", // app shell for every route
         runtimeCaching: [
           // Each member adds their own block here by pull request, starting with:
           // ── Feature: <name> · owner <matric> ──
+
+          // ── Feature: Promotions · owner 2418579 ──
+          // Firestore promo reads use Firestore's persistentLocalCache rather than
+          // Workbox file caching; keep this block alongside Favourites on merge.
+          {
+            urlPattern: ({ url }) =>
+              url.hostname === "firestore.googleapis.com" &&
+              url.pathname.includes("promos"),
+            handler: "NetworkOnly",
+          },
 
           // ── Feature: Favourites · owner 2410813 ──
           // Favourites come from Firestore as a live stream, not as files, so there is
           // nothing useful for Workbox to store. The offline copy is Firestore's own
           // cache (persistentLocalCache in src/firebase.js).
           {
-            urlPattern: ({ url }) => url.hostname === 'firestore.googleapis.com',
-            handler: 'NetworkOnly',
+            urlPattern: ({ url }) =>
+              url.hostname === "firestore.googleapis.com",
+            handler: "NetworkOnly",
           },
         ],
       },
     }),
   ],
-})
+});
