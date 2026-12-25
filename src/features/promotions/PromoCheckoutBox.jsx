@@ -4,7 +4,7 @@
 // Used in: src/components/CheckoutForm.jsx
 
 import { useState } from "react";
-import { findPromoByCode } from "./useVendorPromos.js";
+import { findPromoByCode, isOfflineError } from "./useVendorPromos.js";
 import { calculatePromoDiscount } from "./promotions.js";
 
 function PromoCheckoutBox({ cart, appliedPromo, onApplyPromo }) {
@@ -15,28 +15,39 @@ function PromoCheckoutBox({ cart, appliedPromo, onApplyPromo }) {
   async function handleApply() {
     setError("");
     if (!code.trim()) return;
+
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      setError("You're offline");
+      return;
+    }
+
     setBusy(true);
     try {
-      const promo = await findPromoByCode(code);
-      if (!promo) {
+      const result = await findPromoByCode(code);
+      if (result.status === "offline") {
+        setError("You're offline");
+        return;
+      }
+      if (!result.promo) {
         setError("Invalid or expired voucher code.");
         return;
       }
-      const discount = calculatePromoDiscount(cart, promo);
+      const discount = calculatePromoDiscount(cart, result.promo);
       if (discount <= 0) {
         setError(
-          `Code ${promo.code} does not apply to any items in your cart.`,
+          `Code ${result.promo.code} does not apply to any items in your cart.`,
         );
         return;
       }
-      onApplyPromo(promo);
+      onApplyPromo(result.promo);
       setCode("");
     } catch (err) {
-      setError(err.message);
+      setError(isOfflineError(err) ? "You're offline" : err.message);
     } finally {
       setBusy(false);
     }
   }
+  // ...rest of component unchanged
 
   return (
     <div className="promo-checkout-box">

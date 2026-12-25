@@ -3,7 +3,7 @@
 // File: VoucherSidebar.jsx: slide-out drawer for vendors to create vouchers
 
 import { useState } from "react";
-import { createPromoVoucher } from "./promotions.js";
+import { createPromoVoucher, enqueuePromoWrite } from "./promotions.js";
 
 function VoucherSidebar({ open, onClose, vendor, ownerUid, menu }) {
   const [code, setCode] = useState("");
@@ -44,7 +44,7 @@ function VoucherSidebar({ open, onClose, vendor, ownerUid, menu }) {
 
     setBusy(true);
     try {
-      await createPromoVoucher({
+      const payload = {
         shopId: vendor.id,
         vendorName: vendor.name,
         ownerUid,
@@ -53,7 +53,12 @@ function VoucherSidebar({ open, onClose, vendor, ownerUid, menu }) {
         value: numVal,
         scope,
         itemIds: selectedIds,
+      };
+
+      enqueuePromoWrite(createPromoVoucher(payload), (err) => {
+        console.error("Failed to sync voucher:", err);
       });
+
       setCode("");
       setValue("");
       setScope("all");
