@@ -35,6 +35,13 @@ export default defineConfig({
             urlPattern: ({ url }) => url.hostname === 'firestore.googleapis.com',
             handler: 'NetworkOnly',
           },
+           // ── Feature: Queue estimator · owner 2410463 ──
+        // My fixed numbers file. Show the saved copy at once, update it in the background.
+        {
+          urlPattern: ({ url }) => url.pathname === '/data/queue-estimator.json',
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'queue-estimator-data' },
+        },
         ],
       },
     }),
