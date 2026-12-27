@@ -90,10 +90,13 @@ Did not use AI? Write "None" under Tool(s).
 
 ## 2410463 · Queue estimator
 
-### Week 10
+### Week 12
 
 - Tool(s):
-  None
+  Claude
 - What I asked for:
+  Help fixing my Queue estimator offline problems for v1.1: "Saved" never showed when saving the prep time offline, and a shop I had never opened showed a made-up "about 10 minutes". I also asked how to add my own caching route in vite.config.js, and for step-by-step Git help (updating main, a stale branch, and the merge conflict).
 - What I kept, changed or rejected, and why:
+  Kept: saving without waiting (no await), so offline it shows "Saved on this phone. Waiting to send." and changes to "Saved" after it syncs. Kept: reading exists and fromCache from the Firestore snapshot, so a shop never saved on this phone shows "Queue time needs a connection" instead of a fake time. Kept: moving the fixed numbers into public/data/queue-estimator.json with a StaleWhileRevalidate route (cache queue-estimator-data), because my feature only uses Firestore and had no HTTP data to cache otherwise. Changed: I deleted two README rows it told me to add, because they landed in the Releases list; I filled in my row in the Features table instead. I tested everything myself with npm run build, npm run preview and DevTools Offline, and checked the merged vite.config.js still had everyone's blocks.
 - One thing the AI got wrong and how I fixed it:
+  The two bugs came from code the AI gave me in v1.0: it awaited the Firestore save, which never finishes offline, and it treated "no saved copy" as "no setting" and showed the default 10 minutes. I found this by testing offline, then fixed both with the changes above. It also told me to add rows to an "Offline behaviour" table in the README that doesn't exist in our file, so I removed them.
