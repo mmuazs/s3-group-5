@@ -12,6 +12,19 @@ import {
 } from "firebase/firestore";
 import { db } from "../../firebase.js";
 
+export function isOfflineError(err) {
+  if (typeof navigator !== "undefined" && !navigator.onLine) return true;
+  const code = String(err?.code ?? "").toLowerCase();
+  const msg = String(err?.message ?? "").toLowerCase();
+  return (
+    code.includes("unavailable") ||
+    code.includes("failed-precondition") ||
+    msg.includes("offline") ||
+    msg.includes("client is offline") ||
+    msg.includes("could not reach cloud firestore")
+  );
+}
+
 export function useVendorPromos(shopId) {
   const [state, setState] = useState({ shopId: null, promos: [], error: null });
 
@@ -20,8 +33,14 @@ export function useVendorPromos(shopId) {
     const q = query(collection(db, "promos"), where("shopId", "==", shopId));
     const unsubscribe = onSnapshot(
       q,
+      { includeMetadataChanges: true },
       (snap) => {
-        const promos = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const promos = snap.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          _fromCache: snap.metadata.fromCache,
+          _hasPendingWrites: d.metadata.hasPendingWrites,
+        }));
         promos.sort(
           (a, b) =>
             (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0),
@@ -44,14 +63,45 @@ export function useVendorPromos(shopId) {
 // Look up an active voucher by code when a student applies it at checkout
 export async function findPromoByCode(code) {
   const normalized = code.trim().toUpperCase();
-  if (!normalized) return null;
-  const q = query(
-    collection(db, "promos"),
-    where("code", "==", normalized),
-    where("active", "==", true),
-  );
-  const snap = await getDocs(q);
-  if (snap.empty) return null;
-  const docSnap = snap.docs[0];
-  return { id: docSnap.id, ...docSnap.data() };
+  if (!normalized) return { status: "empty", promo: null };
+
+  if (typeof navigator !== "undefined" && !navigator.onLine) {
+    return { status: "offline", promo: null };
+  }
+
+  try {
+    const q = query(
+      collection(db, "promos"),
+      where("code", "==", normalized),
+      where("active", "==", true),
+    );
+    const snap = await getDocs(q);
+
+    // If offline persistence returned an empty cache snapshot while offline, don't claim invalid
+    if (snap.empty) {
+      if (
+        snap.metadata.fromCache &&
+        typeof navigator !== "undefined" &&
+        !navigator.onLine
+      ) {
+        return { status: "offline", promo: null };
+      }
+      return { status: "not_found", promo: null };
+    }
+
+    const docSnap = snap.docs[0];
+    return {
+      status: "ok",
+      promo: {
+        id: docSnap.id,
+        ...docSnap.data(),
+        _fromCache: snap.metadata.fromCache,
+      },
+    };
+  } catch (err) {
+    if (isOfflineError(err)) {
+      return { status: "offline", promo: null };
+    }
+    throw err;
+  }
 }

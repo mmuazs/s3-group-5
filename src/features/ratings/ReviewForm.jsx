@@ -10,7 +10,7 @@ export default function ReviewForm({ order, user }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmed = comment.trim();
     if (trimmed.length < 3) {
@@ -20,15 +20,29 @@ export default function ReviewForm({ order, user }) {
 
     setSubmitting(true);
     setError("");
-    try {
-            await submitOrderReview({
-        orderId: order.id,
-        vendorId: order.vendorId,
-        studentUid: user.uid,
-        studentName: order.studentName || user.displayName || "Student",
-        rating,
-        comment: trimmed,
+
+    const writePromise = submitOrderReview({
+      orderId: order.id,
+      vendorId: order.vendorId,
+      studentUid: user.uid,
+      studentName: order.studentName || user.displayName || "Student",
+      rating,
+      comment: trimmed,
+    });
+
+    // Offline: Firestore writes to local cache immediately
+    if (!navigator.onLine) {
+      writePromise.catch((err) => {
+        console.error("Failed to sync offline review:", err);
       });
+      setOpen(false);
+      setComment("");
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      await writePromise;
       setOpen(false);
       setComment("");
     } catch (err) {

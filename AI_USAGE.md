@@ -66,6 +66,12 @@ Did not use AI? Write "None" under Tool(s).
 - One thing AI got wrong & how I fixed it:
   Gemini told me to use addDoc to save reviews, but that creates random IDs and would let someone review the same order twice (breaking my rule). I switched it to setDoc(doc(db, "reviews", orderId), ...) so the order ID is always the document ID. I also added a quick check in VendorPage.jsx to prevent a NaN error if a shop has zero reviews.
 
+### Week 11
+- Tool(s): Gemini
+- What I asked for: How to handle vite.config.js, fix ReviewForm.jsx offline, and test it in DevTools.
+- What I kept, changed or rejected, and why: Kept Firestore's persistentLocalCache instead of caching reviews in Workbox.
+- One thing the AI got wrong and how I fixed it: -
+
 ## 2410463 · Queue estimator
 
 ### Week 10
