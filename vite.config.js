@@ -35,6 +35,11 @@ export default defineConfig({
             urlPattern: ({ url }) => url.hostname === 'firestore.googleapis.com',
             handler: 'NetworkOnly',
           },
+          // ── Feature: Ratings · owner 2414517 ──
+          // Reviews live in Firestore (reviews/{orderId}) as a live stream, not as files,
+          // so offline reads and queued writes rely on Firestore's persistentLocalCache
+          // (src/firebase.js). Already covered by the firestore.googleapis.com NetworkOnly
+          // rule above (Workbox matches the first rule, so no duplicate route is needed).
         ],
       },
     }),
