@@ -34,6 +34,15 @@ Did not use AI? Write "None" under Tool(s).
 - One thing the AI got wrong and how I fixed it:
   - The AI put item.halal and the allergens inside the row's React key in AllergenEditor. Firestore updates the snapshot locally as soon as you save, so the key changed and the row remounted before the save finished, and "Saved ✓" or the error message never showed. My reviewer spotted it; I changed the key to item.id so the row keeps its status.
 
+  ### Week 12 · Offline
+
+- Tool(s): Claude
+- What I asked for: Help making my allergen editor work offline, adding my caching route in vite.config.js, and testing it.
+- What I kept, changed or rejected, and why:
+  - Kept using Firestore's hasPendingWrites to show "waiting to sync", because it is still correct after a reload.
+  - Kept a Cache-First route for menu photos, but the app does not show photos yet. The offline menu data comes from Firestore's cache, not from this route.
+- One thing the AI got wrong and how I fixed it: Its first version of handleSave used await, so offline it stayed on "Saving…". I removed the await and show the pending state instead.
+
 ## 2418579 · Promotions
 
 - Tool(s):

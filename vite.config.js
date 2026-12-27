@@ -46,18 +46,33 @@ export default defineConfig({
               url.hostname === "firestore.googleapis.com",
             handler: "NetworkOnly",
           },
-           // ── Feature: Queue estimator · owner 2410463 ──
-        // My fixed numbers file. Show the saved copy at once, update it in the background.
-        {
-          urlPattern: ({ url }) => url.pathname === '/data/queue-estimator.json',
-          handler: 'StaleWhileRevalidate',
-          options: { cacheName: 'queue-estimator-data' },
-        },
+
+          // ── Feature: Queue estimator · owner 2410463 ──
+          // My fixed numbers file. Show the saved copy at once, update it in the background.
+          {
+            urlPattern: ({ url }) => url.pathname === "/data/queue-estimator.json",
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "queue-estimator-data" },
+          },
+
           // ── Feature: Ratings · owner 2414517 ──
           // Reviews live in Firestore (reviews/{orderId}) as a live stream, not as files,
           // so offline reads and queued writes rely on Firestore's persistentLocalCache
           // (src/firebase.js). Already covered by the firestore.googleapis.com NetworkOnly
           // rule above (Workbox matches the first rule, so no duplicate route is needed).
+
+          // ── Feature: Allergen & halal info · owner 2415349 ──
+          // Allergen data comes from Firestore, which has its own offline cache.
+          // This route covers menu photos (the photoUrl field on the same menu items).
+          {
+            urlPattern: ({ request }) => request.destination === "image",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "allergen-menu-images",
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 }, // 30 days
+              cacheableResponse: { statuses: [0, 200] }, // 0 = image from another site
+            },
+          },
         ],
       },
     }),
