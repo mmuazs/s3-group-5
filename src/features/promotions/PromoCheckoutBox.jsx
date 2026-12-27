@@ -47,7 +47,6 @@ function PromoCheckoutBox({ cart, appliedPromo, onApplyPromo }) {
       setBusy(false);
     }
   }
-  // ...rest of component unchanged
 
   return (
     <div className="promo-checkout-box">
