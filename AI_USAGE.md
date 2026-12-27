@@ -10,22 +10,15 @@ Did not use AI? Write "None" under Tool(s).
 
 - Tool(s): Claude
 - What I asked: Help choosing and cleaning my Week 7 build as the group base app (removing my individual Favourites code and the other shops, adding the shopOwner helper, README and firebase.json).
-- What I kept, changed or rejected, and why: Kept the shopOwner helper, README and firebase.json, because every member's rules and the deploy use them.
+- What I kept, changed or rejected, and why:
 - One thing the AI got wrong and how I fixed it:
 
 ### Week 12
 
 - Tool(s): Claude
 - What I asked: Do the PWA setup (vite-plugin-pwa config, icons, Firestore offline cache)
-- What I kept, changed or rejected, and why: Kept the manifest, icons, service worker and Firestore cache, because v1.1 must be installable and work offline.
+- What I kept, changed or rejected, and why:
 - One thing the AI got wrong and how I fixed it:
-
-### Week 12 · Review and merge
-
-- Tool(s): Claude
-- What I asked: Check the 4 offline pull requests, fix the voucher error in Promotions and the vite.config.js conflict in Queue estimator, approve and merge all 4 from my account, and update the README and this log.
-- What I kept, changed or rejected, and why: Kept the voucher fix, because the form closed with no error when saving failed online. Kept both sides of the vite.config.js conflict, because each member's block must stay.
-- One thing the AI got wrong and how I fixed it: The git steps it wrote did not work on the Queue estimator branch, so main was not merged in. I asked it to fix the conflict on GitHub instead.
 
 ## 2415349 · Allergen & halal info
 
@@ -40,15 +33,6 @@ Did not use AI? Write "None" under Tool(s).
   - Rejected tightening the shared menu rule in this PR, because it could break MenuManager and is a group decision.
 - One thing the AI got wrong and how I fixed it:
   - The AI put item.halal and the allergens inside the row's React key in AllergenEditor. Firestore updates the snapshot locally as soon as you save, so the key changed and the row remounted before the save finished, and "Saved ✓" or the error message never showed. My reviewer spotted it; I changed the key to item.id so the row keeps its status.
-
-  ### Week 12 · Offline
-
-- Tool(s): Claude
-- What I asked for: Help making my allergen editor work offline, adding my caching route in vite.config.js, and testing it.
-- What I kept, changed or rejected, and why:
-  - Kept using Firestore's hasPendingWrites to show "waiting to sync", because it is still correct after a reload.
-  - Kept a Cache-First route for menu photos, but the app does not show photos yet. The offline menu data comes from Firestore's cache, not from this route.
-- One thing the AI got wrong and how I fixed it: Its first version of handleSave used await, so offline it stayed on "Saving…". I removed the await and show the pending state instead.
 
 ## 2418579 · Promotions
 
@@ -82,18 +66,15 @@ Did not use AI? Write "None" under Tool(s).
 - One thing AI got wrong & how I fixed it:
   Gemini told me to use addDoc to save reviews, but that creates random IDs and would let someone review the same order twice (breaking my rule). I switched it to setDoc(doc(db, "reviews", orderId), ...) so the order ID is always the document ID. I also added a quick check in VendorPage.jsx to prevent a NaN error if a shop has zero reviews.
 
-### Week 11
-- Tool(s): Gemini
-- What I asked for: How to handle vite.config.js, fix ReviewForm.jsx offline, and test it in DevTools.
-- What I kept, changed or rejected, and why: Kept Firestore's persistentLocalCache instead of caching reviews in Workbox.
-- One thing the AI got wrong and how I fixed it: -
-
 ## 2410463 · Queue estimator
 
-### Week 10
+### Week 12
 
 - Tool(s):
-  None
+  Claude 
 - What I asked for:
+  Help fixing my Queue estimator offline problems for v1.1: "Saved" never showed when saving the prep time offline, and a shop I had never opened showed a made-up "about 10 minutes". I also asked how to add my own caching route in vite.config.js, and for step-by-step Git help (updating main, a stale branch, and the merge conflict).
 - What I kept, changed or rejected, and why:
+  Kept: saving without waiting (no await), so offline it shows "Saved on this phone. Waiting to send." and changes to "Saved" after it syncs. Kept: reading exists and fromCache from the Firestore snapshot, so a shop never saved on this phone shows "Queue time needs a connection" instead of a fake time. Kept: moving the fixed numbers into public/data/queue-estimator.json with a StaleWhileRevalidate route (cache queue-estimator-data), because my feature only uses Firestore and had no HTTP data to cache otherwise. Changed: I deleted two README rows it told me to add, because they landed in the Releases list; I filled in my row in the Features table instead. I tested everything myself with npm run build, npm run preview and DevTools Offline, and checked the merged vite.config.js still had everyone's blocks.
 - One thing the AI got wrong and how I fixed it:
+  The two bugs came from code the AI gave me in v1.0: it awaited the Firestore save, which never finishes offline, and it treated "no saved copy" as "no setting" and showed the default 10 minutes. I found this by testing offline, then fixed both with the changes above. It also told me to add rows to an "Offline behaviour" table in the README that doesn't exist in our file, so I removed them.
