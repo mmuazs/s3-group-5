@@ -46,6 +46,13 @@ export default defineConfig({
               url.hostname === "firestore.googleapis.com",
             handler: "NetworkOnly",
           },
+           // ── Feature: Queue estimator · owner 2410463 ──
+        // My fixed numbers file. Show the saved copy at once, update it in the background.
+        {
+          urlPattern: ({ url }) => url.pathname === '/data/queue-estimator.json',
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'queue-estimator-data' },
+        },
           // ── Feature: Ratings · owner 2414517 ──
           // Reviews live in Firestore (reviews/{orderId}) as a live stream, not as files,
           // so offline reads and queued writes rely on Firestore's persistentLocalCache

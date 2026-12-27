@@ -7,7 +7,13 @@ import { db } from '../../firebase.js'
 export function subscribeToQueue(shopId, onData, onError) {
   return onSnapshot(
     doc(db, 'queueSettings', shopId),
-    (snap) => onData(snap.exists() ? snap.data() : {}),
+    { includeMetadataChanges: true },
+    (snap) =>
+      onData({
+        ...(snap.exists() ? snap.data() : {}),
+        exists: snap.exists(),
+        fromCache: snap.metadata.fromCache,
+      }),
     onError,
   )
 }
