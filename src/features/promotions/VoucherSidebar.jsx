@@ -55,9 +55,15 @@ function VoucherSidebar({ open, onClose, vendor, ownerUid, menu }) {
         itemIds: selectedIds,
       };
 
-      enqueuePromoWrite(createPromoVoucher(payload), (err) => {
-        console.error("Failed to sync voucher:", err);
-      });
+      const write = createPromoVoucher(payload);
+      if (navigator.onLine) {
+        await write; // online: wait, so a failed save shows its error in the form
+      } else {
+        // offline: the write only finishes after reconnecting, so don't wait for it
+        enqueuePromoWrite(write, (err) => {
+          console.error("Failed to sync voucher:", err);
+        });
+      }
 
       setCode("");
       setValue("");
