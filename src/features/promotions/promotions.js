@@ -99,3 +99,10 @@ export function calculatePromoDiscount(cart, promo) {
   // Fixed RM discount cannot exceed the eligible subtotal for that vendor
   return Math.min(eligibleSubtotal, Number(promo.value));
 }
+
+// Fires a Firestore write without blocking UI on offline server confirmation
+export function enqueuePromoWrite(writePromise, onBackgroundError) {
+  Promise.resolve(writePromise).catch((err) => {
+    onBackgroundError?.(err);
+  });
+}

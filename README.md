@@ -20,7 +20,7 @@ Live: https://s3-group-5.web.app
 | Feature               | Problem it solves (who it helps)                                                           | Screen / route                                                         | Firestore data                                                                  | Offline strategy |
 | --------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------- |
 | Favourites            | Students re-find and reorder the dishes they buy often                                     | /vendor/:id (heart on menu card), /favourites                          | users/{uid}/favourites                                                          | Firestore offline cache (Workbox: Network Only); hearts tapped offline sync later |
-| Ratings               | Students don't know which shops have good food or service before spending money            | /vendor/:id (reviews), /orders (review a collected order)              | reviews/{orderId}                                                               | Network-First    |
+| Ratings               | Students don't know which shops have good food or service before spending money            | /vendor/:id (reviews), /orders (review a collected order)              | reviews/{orderId}                                                               | Uses Firestore's persistentLocalCache in vite.config.js    |
 | Estimated queue time  | Students don't know how long they will wait before ordering at a busy shop                 | /vendor/:id (wait-time badge), /dashboard (vendor settings)            | queueSettings/{shopId}                                                          | (Week 12)        |
 | Allergen & halal info | Students with allergies or halal concerns can't tell which dishes are safe before ordering | /vendor/:id (badges + filter), /dashboard (editor)                     | allergens, halal on vendors/{id}/menu/{itemId}                                  | Firestore cache: badges and filter use the saved menu, vendor edits queue and sync later. Cache-First route for menu photos       |
 | Promotions            | Students can see active deals, promo codes, or discounted items before ordering            | /vendor/:id (promo prices), /cart (voucher code), /dashboard (manager) | promoPrice on vendors/{id}/menu/{itemId}; promos; promoCode, discount on orders | Network-First    |
@@ -48,6 +48,8 @@ React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Host
 
 - v1.0 (13 Dec): every shop + every feature (screen, data, rule)
 - v1.1 (27 Dec): installable, every feature works offline
+| Queue numbers file | queue-estimator-data | StaleWhileRevalidate | 2410463 |
+| Queue estimator screen | Firestore cache | Saved copy shown; prep time saved offline and sent later; unopened shop says it needs a connection | 2410463 |
 
 ## AI use
 
