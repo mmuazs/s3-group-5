@@ -11,6 +11,7 @@ import {
   togglePromoActive,
   deletePromoVoucher,
   hasPromoPrice,
+  enqueuePromoWrite,
 } from "./promotions.js";
 import VoucherSidebar from "./VoucherSidebar.jsx";
 
@@ -22,30 +23,42 @@ function ItemPromoRow({ shopId, item }) {
   const parsed = promoInput === "" ? null : Number(promoInput);
   const isInvalid = parsed !== null && (parsed <= 0 || parsed >= base);
 
-  async function handleSave() {
+  function handleSave() {
     if (isInvalid) {
       setStatus(`Must be between RM 0.01 and RM ${(base - 0.01).toFixed(2)}`);
       return;
     }
-    setStatus("Saving…");
-    try {
-      await updateItemPromoPrice(shopId, item.id, promoInput);
-      setPromoInput("");
-      setStatus(promoInput === "" ? "Promo removed" : "Promo saved ✓");
-    } catch (err) {
-      setStatus(`Error: ${err.message}`);
-    }
+    const nextValue = promoInput;
+    const isRemoving = nextValue === "";
+    const offline = typeof navigator !== "undefined" && !navigator.onLine;
+
+    setPromoInput("");
+    setStatus(
+      offline
+        ? isRemoving
+          ? "Queued removal (offline)"
+          : "Saved locally (syncs when online)"
+        : isRemoving
+          ? "Promo removed"
+          : "Promo saved ✓",
+    );
+
+    enqueuePromoWrite(
+      updateItemPromoPrice(shopId, item.id, nextValue),
+      (err) => {
+        setStatus(`Error: ${err.message}`);
+      },
+    );
   }
 
-  async function handleClear() {
+  function handleClear() {
+    const offline = typeof navigator !== "undefined" && !navigator.onLine;
     setPromoInput("");
-    setStatus("Removing…");
-    try {
-      await updateItemPromoPrice(shopId, item.id, null);
-      setStatus("Promo removed");
-    } catch (err) {
+    setStatus(offline ? "Queued removal (offline)" : "Promo removed");
+
+    enqueuePromoWrite(updateItemPromoPrice(shopId, item.id, null), (err) => {
       setStatus(`Error: ${err.message}`);
-    }
+    });
   }
 
   return (
@@ -147,14 +160,18 @@ function PromotionsManager({ vendor, ownerUid }) {
                   <input
                     type="checkbox"
                     checked={p.active}
-                    onChange={(e) => togglePromoActive(p.id, e.target.checked)}
+                    onChange={(e) =>
+                      enqueuePromoWrite(
+                        togglePromoActive(p.id, e.target.checked),
+                      )
+                    }
                   />{" "}
                   Active
                 </label>
                 <button
                   type="button"
                   className="link danger"
-                  onClick={() => deletePromoVoucher(p.id)}
+                  onClick={() => enqueuePromoWrite(deletePromoVoucher(p.id))}
                 >
                   Delete
                 </button>
