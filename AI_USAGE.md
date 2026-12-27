@@ -10,15 +10,22 @@ Did not use AI? Write "None" under Tool(s).
 
 - Tool(s): Claude
 - What I asked: Help choosing and cleaning my Week 7 build as the group base app (removing my individual Favourites code and the other shops, adding the shopOwner helper, README and firebase.json).
-- What I kept, changed or rejected, and why:
+- What I kept, changed or rejected, and why: Kept the shopOwner helper, README and firebase.json, because every member's rules and the deploy use them.
 - One thing the AI got wrong and how I fixed it:
 
 ### Week 12
 
 - Tool(s): Claude
 - What I asked: Do the PWA setup (vite-plugin-pwa config, icons, Firestore offline cache)
-- What I kept, changed or rejected, and why:
+- What I kept, changed or rejected, and why: Kept the manifest, icons, service worker and Firestore cache, because v1.1 must be installable and work offline.
 - One thing the AI got wrong and how I fixed it:
+
+### Week 12 · Review and merge
+
+- Tool(s): Claude
+- What I asked: Check the 4 offline pull requests, fix the voucher error in Promotions and the vite.config.js conflict in Queue estimator, approve and merge all 4 from my account, and update the README and this log.
+- What I kept, changed or rejected, and why: Kept the voucher fix, because the form closed with no error when saving failed online. Kept both sides of the vite.config.js conflict, because each member's block must stay.
+- One thing the AI got wrong and how I fixed it: The git steps it wrote did not work on the Queue estimator branch, so main was not merged in. I asked it to fix the conflict on GitHub instead.
 
 ## 2415349 · Allergen & halal info
 
