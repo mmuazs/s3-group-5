@@ -48,6 +48,8 @@ React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Host
 
 - v1.0 (13 Dec): every shop + every feature (screen, data, rule)
 - v1.1 (27 Dec): installable, every feature works offline
+| Queue numbers file | queue-estimator-data | StaleWhileRevalidate | 2410463 |
+| Queue estimator screen | Firestore cache | Saved copy shown; prep time saved offline and sent later; unopened shop says it needs a connection | 2410463 |
 
 ## AI use
 
